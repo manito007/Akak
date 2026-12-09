@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>영어 학습 · 표현 트래커 + 받아쓰기</title>
+<meta name="claude:search" content="영어 학습 앱 두 가지를 탭으로 오가며 쓰는 페이지입니다. 표현 트래커는 배운 영어 표현을 날짜별 달력에 등록하고 AI가 만든 문제로 영작을 연습하며, 받아쓰기는 지문을 음성으로 듣고 문장을 받아 적어 채점합니다. 스픽, 토익 대비 같은 영어 공부용 도구입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--hb:#fff;--hx:#111827;--hbd:#e8eaee;--hac:#2563eb;--hacb:#eff5ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--hb:#17181a;--hx:#e8e9ea;--hbd:#33363a;--hac:#6ea0ff;--hacb:#25324d;color-scheme:dark}}
+:root[data-theme="dark"]{--hb:#17181a;--hx:#e8e9ea;--hbd:#33363a;--hac:#6ea0ff;--hacb:#25324d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--hb);color:var(--hx)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:29;background:var(--hb)}
+[hidden]{display:none!important}
+#trk,#dic{min-height:100vh}
+#hub{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;gap:8px;padding:8px 12px;background:var(--hb);border-bottom:1px solid var(--hbd)}
+#hub button{flex:1;font:600 15px/1.2 -apple-system,"Noto Sans KR",sans-serif;padding:10px 8px;border-radius:10px;border:1px solid var(--hbd);background:var(--hb);color:var(--hx);cursor:pointer}
+#hub button.on{background:var(--hac);border-color:var(--hac);color:#fff}
+#trk{--bg:#fff;--card:#fff;--tx:#111827;--mu:#6b7280;--bd:#e8eaee;--ac:#2563eb;--acb:#eff5ff;--ok:#1a8f4c;--okb:#e6f6ec;--bad:#d1342f;--badb:#fdecea;--warn:#b7791f;--warnb:#fdf3dc}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #trk{--bg:#17181a;--card:#202225;--tx:#e8e9ea;--mu:#9aa0a6;--bd:#33363a;--ac:#6ea0ff;--acb:#25324d;--ok:#4cc37f;--okb:#1d3a2a;--bad:#ff7d78;--badb:#412322;--warn:#e6b34f;--warnb:#3d3419}}:root[data-theme="dark"] #trk{--bg:#17181a;--card:#202225;--tx:#e8e9ea;--mu:#9aa0a6;--bd:#33363a;--ac:#6ea0ff;--acb:#25324d;--ok:#4cc37f;--okb:#1d3a2a;--bad:#ff7d78;--badb:#412322;--warn:#e6b34f;--warnb:#3d3419}#trk *{box-sizing:border-box}#trk{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Pretendard Variable",Pretendard,Inter,"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif}#trk .wrap{max-width:1280px;margin:0 auto;padding:16px}#trk header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}#trk h1{font-size:20px;margin:0;cursor:pointer}#trk h2{font-size:17px;margin:0 0 8px}#trk .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#trk button,#trk input,#trk textarea{font:inherit;color:inherit}#trk button{border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:38px}#trk button:hover{background:var(--acb)}#trk button.pri{background:var(--ac);border-color:var(--ac);color:#fff}#trk button.pri:hover{opacity:.9}#trk button.dng{color:var(--bad)}#trk button:disabled{opacity:.5;cursor:default}#trk input,#trk textarea{width:100%;border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:9px 10px}#trk textarea{resize:vertical;min-height:90px}#trk .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}#trk .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}#trk .stat b{display:block;font-size:22px}#trk .stat span{color:var(--mu);font-size:12px}#trk .year{display:block}#trk .mname{font-weight:600;margin-bottom:6px}#trk .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}#trk .dow{font-size:10px;color:var(--mu);text-align:center}#trk .day{min-height:96px;border-radius:6px;padding:3px 5px;font-size:12px;cursor:pointer;border:1px solid transparent;overflow:hidden;background:transparent}#trk .day:hover{border-color:var(--ac)}#trk .day .n{font-size:11px;color:var(--mu)}#trk .day.has{background:var(--acb)}#trk .day.has .n{color:var(--ac);font-weight:700}#trk .day.today .n{background:var(--ac);color:#fff;border-radius:8px;padding:0 5px}#trk .day div.e{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}#trk .day .more{color:var(--ac);font-weight:600}#trk .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}#trk .ex{cursor:pointer}#trk .ex:hover{border-color:var(--ac)}#trk .ex .t{font-weight:700;font-size:16px}#trk .mu{color:var(--mu);font-size:13px}#trk .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;background:var(--bd)}#trk .tag.s1{background:var(--acb);color:var(--ac)}#trk .tag.s2{background:var(--okb);color:var(--ok)}#trk .tag.s3{background:var(--warnb);color:var(--warn)}#trk .q{font-size:19px;font-weight:600;margin:10px 0;line-height:1.55}#trk .fb{white-space:pre-wrap;line-height:1.65}#trk .good{background:var(--okb);border-left:4px solid var(--ok);padding:10px;border-radius:6px;margin:8px 0}#trk .bad{background:var(--badb);border-left:4px solid var(--bad);padding:10px;border-radius:6px;margin:8px 0}#trk .bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden}#trk .bar i{display:block;height:100%;background:var(--ac)}#trk .back{margin-bottom:10px}#trk .hist{border-top:1px solid var(--bd);padding:10px 0}#trk .msg{padding:10px;border-radius:8px;background:var(--warnb);color:var(--warn);margin-bottom:10px;font-size:13px}#trk{-webkit-font-smoothing:antialiased;letter-spacing:-.01em}#trk .card{border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.04)}#trk header{background:var(--bg);z-index:5;padding:10px 0;border-bottom:1px solid var(--bd)}#trk h1{font-size:19px;font-weight:700;color:var(--ac)}#trk button{border-radius:10px;font-weight:500;transition:.15s}#trk button.pri{box-shadow:0 1px 2px rgba(37,99,235,.3)}#trk input:focus,#trk textarea:focus{outline:2px solid var(--ac);outline-offset:-1px;border-color:var(--ac)}#trk .grid{gap:4px}#trk .day{border-radius:10px}#trk .stat b{color:var(--ac)}@media(max-width:600px){#trk .wrap{padding:10px}#trk .q{font-size:17px}#trk .day{min-height:68px;font-size:10px}}
+#dic{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#667085;--bd:#e3e7ef;--pr:#3b5bdb;--ok:#2f9e44;--bad:#e03131;--wn:#e8590c;--ex:#1971c2;--sf:#eef1fb;}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #dic{--bg:#12141a;--card:#1c2029;--tx:#e8ebf2;--mu:#98a2b3;--bd:#2c3240;--pr:#748ffc;--ok:#51cf66;--bad:#ff6b6b;--wn:#ffa94d;--ex:#74c0fc;--sf:#242a38;color-scheme:dark}}:root[data-theme=dark] #dic{--bg:#12141a;--card:#1c2029;--tx:#e8ebf2;--mu:#98a2b3;--bd:#2c3240;--pr:#748ffc;--ok:#51cf66;--bad:#ff6b6b;--wn:#ffa94d;--ex:#74c0fc;--sf:#242a38;color-scheme:dark}#dic *{box-sizing:border-box}#dic{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 -apple-system,"Segoe UI","Noto Sans KR",sans-serif}#dic #app{max-width:760px;margin:0 auto;padding:16px}#dic h1{font-size:22px;margin:4px 0 2px}#dic h2{font-size:17px;margin:0 0 8px}#dic .mu{color:var(--mu);font-size:14px}#dic .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}#dic button,#dic .btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-block}#dic button:disabled{opacity:.4;cursor:not-allowed}#dic .pri{background:var(--pr);color:#fff;border-color:var(--pr)}#dic .on{background:var(--pr);color:#fff;border-color:var(--pr)}#dic .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#dic .sp{justify-content:space-between}#dic textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);resize:vertical}#dic #src{min-height:140px;font-size:14px}#dic .lv{flex:1 1 140px;text-align:left}#dic .lv small{display:block;opacity:.8;font-size:12px}#dic .badge{background:var(--sf);color:var(--pr);border-radius:20px;padding:3px 12px;font-weight:600;font-size:14px}#dic .bar{height:8px;background:var(--sf);border-radius:8px;overflow:hidden;margin:10px 0}#dic .bar i{display:block;height:100%;background:var(--pr);width:0;transition:width .2s}#dic .hint{font-size:18px;letter-spacing:.5px;background:var(--sf);border-radius:10px;padding:10px 12px;margin-bottom:12px;word-break:break-word}#dic .play{font-size:18px;padding:12px 22px}#dic .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}#dic .stat div{background:var(--sf);border-radius:10px;padding:10px;text-align:center}#dic .stat b{display:block;font-size:22px}#dic .w{display:inline-block;margin:2px 3px;padding:0 4px;border-radius:5px}#dic .c-bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad);font-weight:600}#dic .c-wn{background:color-mix(in srgb,var(--wn) 18%,transparent);color:var(--wn);font-weight:600}#dic .c-ex{background:color-mix(in srgb,var(--ex) 18%,transparent);color:var(--ex);text-decoration:line-through}#dic .lab{font-size:12px;color:var(--mu);margin-top:6px}#dic .err{font-size:14px;padding-left:18px;margin:6px 0}#dic .err li{margin:5px 0}#dic .pill{font-size:12px;padding:1px 8px;border-radius:12px;background:var(--sf);margin-right:4px}#dic .ok{color:var(--ok)}#dic .no{color:var(--bad)}#dic .err button,#dic .err a{padding:1px 8px;font-size:13px;margin-left:4px}</style>
+</head>
+<body>
+<nav id="hub"><button id="tt" class="on">📅 표현 트래커</button><button id="td">🎧 받아쓰기</button></nav>
+<div id="trk"><div class="wrap"><div id="tapp">불러오는 중…</div></div></div>
+<div id="dic" hidden><div id="app"></div></div>
+<script>(function(){
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const S={year:2026,qn:30,month:new Date().getMonth(),exprs:[],view:{n:'home'},busy:false,notice:'',col:null,sample:null,cur:null};
+window.EETX={exprs:()=>S.exprs,passage:(y,m)=>{const a=S.year,b=S.month;S.year=y;S.month=m;let r='';try{r=passagePrompt()}catch(e){}S.year=a;S.month=b;return r}};
+
+/* ---------- storage ---------- */
+function lsGet(){try{return JSON.parse(localStorage.getItem('eet')||'[]')}catch(e){return[]}}
+function lsSet(){try{localStorage.setItem('eet',JSON.stringify(S.exprs))}catch(e){}}
+async function save(x){
+  if(S.col){try{await S.col.doc(x.id).set(JSON.parse(JSON.stringify(x)))}catch(e){S.notice='저장 중 오류가 발생했습니다.'}}
+  else lsSet();
+}
+async function remove(id){
+  S.exprs=S.exprs.filter(x=>x.id!==id);
+  if(S.col){try{await S.col.doc(id).delete()}catch(e){}}else lsSet();
+}
+async function init(){
+  S.exprs=lsGet();render();
+  try{claude.use('sample').then(s=>{S.sample=s}).catch(()=>{})}catch(e){}
+  try{
+    const[user,db]=await Promise.all([claude.use('user'),claude.use('db')]);
+    if(user&&db){const id=await user.id();const col=db.collection('data/users/'+id);
+      const snap=await col.get();const rem=snap.docs.map(d=>JSON.parse(JSON.stringify(d.data())));
+      const ids=new Set(rem.map(x=>x.id));S.col=col;
+      for(const x of S.exprs)if(!ids.has(x.id)){rem.push(x);await col.doc(x.id).set(JSON.parse(JSON.stringify(x)))}
+      S.exprs=rem;if(S.view.n==='home'||S.view.n==='day')render();}
+  }catch(e){}
+}
+
+/* ---------- helpers ---------- */
+const att=x=>x.attempts||[];
+const status=x=>{const a=att(x);if(!a.length)return 0;const last=a[a.length-1];
+  if(a.filter(t=>!t.ok&&!t.fixed).length)return 3;return a.length>=5?2:1};
+const SN=['미연습','연습 중','연습 완료','복습 필요'];
+const wrongList=()=>S.exprs.flatMap(x=>att(x).map((t,i)=>({x,t,i})).filter(o=>!o.t.ok&&!o.t.fixed));
+const go=v=>{S.view=v;S.notice=S.view.n==='home'?S.notice:'';render();scrollTo(0,0)};
+const byDate=d=>S.exprs.filter(x=>x.date===d);
+const pct=x=>{const a=att(x);return a.length?Math.round(a.filter(t=>t.ok).length/a.length*100):0};
+
+/* ---------- views ---------- */
+function render(){
+  const v=S.view,a=$('#tapp');
+  const top=`<header><h1 id="logo">📅 English Expression Tracker</h1><div class="row">
+    <button id="rnd">🎲 랜덤 복습</button><button id="wr">❌ 오답 복습 (${wrongList().length})</button>
+    <button class="pri" id="add">＋ 표현 등록</button></div></header>`;
+  const msg=S.notice?`<div class="msg">${esc(S.notice)}</div>`:'';
+  a.innerHTML=top+msg+({home,day,add:addv,prac,hist,wrong}[v.n]||home)();
+  bind();
+}
+function home(){
+  const y=S.year,now=today(),m0=now.slice(0,7);
+  const tot=S.exprs.length,mon=S.exprs.filter(x=>x.date.startsWith(m0)).length;
+  const done=S.exprs.filter(x=>status(x)===2).length;
+  const rate=tot?Math.round(done/tot*100):0;
+  const recent=[...S.exprs].sort((p,q)=>(q.created||0)-(p.created||0)).slice(0,8);
+  let months='';
+  for(let m=S.month;m<=S.month;m++){
+    const first=new Date(y,m,1).getDay(),len=new Date(y,m+1,0).getDate();
+    let g=['일','월','화','수','목','금','토'].map(d=>`<div class="dow">${d}</div>`).join('');
+    for(let i=0;i<first;i++)g+='<div></div>';
+    for(let d=1;d<=len;d++){
+      const ds=`${y}-${pad(m+1)}-${pad(d)}`,ex=byDate(ds);
+      g+=`<div class="day ${ex.length?'has':''} ${ds===now?'today':''}" data-d="${ds}"><span class="n">${d}</span>`+
+        ex.slice(0,4).map(e=>`<div class="e">${esc(e.text)}</div>`).join('')+
+        (ex.length>4?`<div class="more">+${ex.length-4}</div>`:'')+`</div>`;
+    }
+    months+=`<div class="card"><div class="mname" style="font-size:18px">${y}년 ${m+1}월</div><div class="grid">${g}</div></div>`;
+  }
+  return `<div class="stats">
+    <div class="card stat"><b>${tot}</b><span>총 등록 표현</span></div>
+    <div class="card stat"><b>${mon}</b><span>이번 달 학습 표현</span></div>
+    <div class="card stat"><b>${rate}%</b><span>전체 연습 완료율</span></div></div>
+    <div class="row" style="margin-bottom:10px;justify-content:space-between"><div class="row"><button id="pm">◀ 이전 달</button><button id="tdy">오늘</button><button id="nm">다음 달 ▶</button></div><button class="pri" id="pg">📝 ${S.month+1}월 지문 프롬프트</button></div>${S.pgOpen?pgPanel():''}
+    <div class="year">${months}</div>
+    <div class="card" style="margin-top:14px"><h2>최근 학습한 표현</h2>
+    ${recent.length?recent.map(e=>`<span class="tag s${status(e)}" style="margin:2px;cursor:pointer;font-size:13px" data-ex="${e.id}">${esc(e.text)}</span>`).join(''):'<span class="mu">아직 등록한 표현이 없습니다. “표현 등록”을 눌러 시작하세요.</span>'}</div>`;
+}
+function passagePrompt(){
+  const m=`${S.year}-${pad(S.month+1)}`,L=S.exprs.filter(x=>x.date.startsWith(m)).sort((p,q)=>p.date<q.date?-1:1);
+  if(!L.length)return'';
+  return `아래는 내가 ${S.year}년 ${S.month+1}월에 학습한 영어 표현 ${L.length}개입니다. 이 표현들을 모두 자연스럽게 활용해서 영어 지문을 써 주세요.\n\n[조건]\n- 대상: TOEIC 900점대를 목표로 하는 학습자. 실제 TOEIC LC·RC 지문(이메일, 공지, 기사, 광고, 회의록, 안내문 등) 스타일로 작성\n- 분량: 약 250~300단어, 하나의 흐름이 있는 비즈니스·일상 상황 글 (회사, 출장, 계약, 인사, 마케팅, 시설·서비스 안내 등)\n- 위 표현을 모두 최소 1번 이상 문맥에 맞게 사용\n- 어휘: TOEIC 900점대에 맞는 빈출 비즈니스 어휘(예: implement, comply with, in accordance with, reimburse, postpone, merger, procurement, efficiency 등) 위주로 사용하고, 너무 쉬운 단어나 시험에 나오지 않는 어려운 단어는 피하기\n- 문체: 원어민이 실제로 쓰는 자연스러운 문체\n- 지문은 받아쓰기에 바로 쓸 수 있게 마크다운·굵게 표시 없이 순수 텍스트 한 덩어리로 작성\n\n[출력 순서]\n1) 영어 지문\n2) 한국어 해석\n3) 사용한 표현 목록 (표현 → 지문 속 문장)\n4) 지문에 쓴 TOEIC 빈출 어휘 10~15개 (단어 · 품사 · 뜻)\n\n[학습 표현]\n`+L.map(x=>'- '+x.text+(x.meaning?' ('+x.meaning+')':'')).join('\n');
+}
+function pgPanel(){
+  const p=passagePrompt();
+  if(!p)return `<div class="card mu" style="margin-bottom:10px">${S.month+1}월에 등록된 표현이 없습니다. 표현을 등록하면 프롬프트가 만들어집니다.</div>`;
+  return `<div class="card" style="margin-bottom:10px"><b>${S.month+1}월 학습 표현으로 영어 지문 만들기</b><p class="mu">아래 프롬프트를 복사해 Claude나 ChatGPT에 붙여넣으세요.</p><textarea id="ppt" readonly style="min-height:220px">${esc(p)}</textarea><div class="row" style="margin-top:8px"><button class="pri" id="pcp">프롬프트 복사</button><button id="pcl">닫기</button></div></div>`;
+}
+function day(){
+  const d=S.view.d,ex=byDate(d);
+  return `<button class="back" id="bk">← 달력으로</button><h2>${d.replace(/-/g,'.')} 학습 표현</h2>
+  <div class="row" style="margin-bottom:10px"><button class="pri" id="addd">＋ 이 날짜에 표현 등록</button></div>
+  ${ex.length?`<div class="cards">${ex.map(e=>`<div class="card ex" data-ex="${e.id}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div class="t">${esc(e.text)}</div><button class="dng" data-del="${e.id}" style="min-height:30px;padding:2px 8px">🗑</button></div>
+   <div class="mu">${esc(e.meaning||'의미 미입력')}</div><div style="margin-top:8px" class="row">
+   <span class="tag s${status(e)}">${SN[status(e)]}</span><span class="mu">${att(e).length}문장 · 마지막 ${att(e).length?new Date(att(e).slice(-1)[0].ts).toLocaleDateString('ko-KR'):'-'}</span></div></div>`).join('')}</div>`
+  :'<div class="card mu">이 날짜에 등록된 표현이 없습니다. 위 버튼으로 등록하세요.</div>'}`;
+}
+function addv(){
+  const d=S.view.d||today();
+  return `<button class="back" id="bk">← 돌아가기</button><div class="card"><h2>표현 등록</h2>
+  <label class="mu">학습 날짜</label><input type="date" id="fd" value="${d}" style="max-width:200px;margin-bottom:10px">
+  <label class="mu">표현 (한 줄에 하나, 의미는 “|” 뒤에 입력 · 선택)</label>
+  <textarea id="ft" placeholder="By the time | ~할 때쯤&#10;Be supposed to&#10;End up ~ing | 결국 ~하게 되다"></textarea>
+  <label class="mu" style="display:block;margin-top:10px">추가 메모 (선택, 모든 표현에 공통 적용)</label>
+  <input id="fm"><div class="row" style="margin-top:12px"><button class="pri" id="fs">등록하기</button></div></div>`;
+}
+function prac(){
+  const x=S.exprs.find(e=>e.id===S.view.id);if(!x)return'<div class="card">표현을 찾을 수 없습니다.</div>';
+  const p=S.cur;
+  const n=att(x).length;
+  let body='';
+  if(!p)body=jsonPanel(x)+(S.sample?`<div style="margin-top:12px"><button id="gen" ${S.busy?'disabled':''}>${S.busy?'AI가 문제를 만드는 중…':'또는 AI로 바로 문제 만들기'}</button></div>`:'');
+  else body=`<div class="mu">문제 ${S.qi+1} / ${S.qs.length}</div><div class="q">${esc(p.ko)}</div>
+    <textarea id="ans" placeholder="영어로 작성하세요" ${p.res?'disabled':''}>${esc(p.user||'')}</textarea>
+    <div class="row" style="margin-top:8px">${p.res?'':`<button class="pri" id="sub" ${S.busy?'disabled':''}>${S.busy?'채점 중…':'제출'}</button>`}
+    ${p.res&&p.res.ok!==null?(S.qi<S.qs.length-1?'<button class="pri" id="nxt">다음 문제 →</button>':(S.sample?'<button id="more">AI로 5문제 더</button>':'')+'<button class="pri" id="fin">끝내기</button>'):''}</div>
+    ${p.res?fbHtml(p.res):''}`;
+  return `<button class="back" id="bk">← 돌아가기</button><div class="card">
+   <div class="row" style="justify-content:space-between"><div><div style="font-size:22px;font-weight:700">${esc(x.text)}</div>
+   <div class="mu">${esc(x.meaning||'')} ${x.memo?'· '+esc(x.memo):''}</div></div>
+   <div class="row"><span class="tag s${status(x)}">${SN[status(x)]}</span><button id="hs">학습 기록</button></div></div>
+   <div class="bar" style="margin:10px 0"><i style="width:${Math.min(100,n*20)}%"></i></div>${body}</div>`;
+}
+function fbHtml(r){
+  if(r.ok===null)return `<div class="good"><b>모범 답안</b><br>${esc(r.model)}</div><div class="fb">${esc(r.feedback)}</div><div class="row" style="margin-top:8px"><button class="pri" id="s1">✅ 맞았어요</button><button class="dng" id="s0">❌ 틀렸어요</button></div>`;
+  return `<div class="${r.ok?'good':'bad'}"><b>${r.ok?'✅ 좋아요!':'❌ 아쉬워요'}${r.score==='-'?'':' · '+esc(r.score)+'점'}</b></div>
+  <div class="good"><b>모범 답안</b><br>${esc(r.model)}</div><div class="fb">${esc(r.feedback)}</div>`;
+}
+function hist(){
+  const x=S.exprs.find(e=>e.id===S.view.id);if(!x)return'';
+  const a=att(x);
+  return `<button class="back" id="bk">← 연습으로</button><div class="card"><h2>${esc(x.text)} · 학습 기록</h2>
+  <div class="mu">정답률 ${pct(x)}% · 반복 ${a.length}회 · 등록일 ${x.date}</div>
+  <div class="row" style="margin:8px 0"><button id="gp" class="pri">이어서 연습</button><button id="ed">수정</button><button id="dl" class="dng">삭제</button></div>
+  ${a.length?[...a].reverse().map(t=>`<div class="hist"><div class="mu">${new Date(t.ts).toLocaleString('ko-KR')} · ${t.ok?'정답':'오답'}</div>
+   <div><b>문제</b> ${esc(t.ko)}</div><div><b>내 답변</b> ${esc(t.user)}</div><div><b>모범 답안</b> ${esc(t.model)}</div>
+   <div class="fb mu">${esc(t.feedback)}</div></div>`).join(''):'<p class="mu">아직 연습 기록이 없습니다.</p>'}</div>`;
+}
+function wrong(){
+  const w=wrongList();
+  return `<button class="back" id="bk">← 달력으로</button><div class="card"><h2>오답 복습</h2>
+  ${w.length?w.map((o,i)=>`<div class="hist"><div class="mu">${esc(o.x.text)}</div><div class="q" style="font-size:16px">${esc(o.t.ko)}</div>
+   <div class="mu">내 답: ${esc(o.t.user)}</div><button data-wr="${o.x.id}|${o.i}">다시 풀기</button></div>`).join(''):'<p class="mu">틀린 문장이 없습니다. 👏</p>'}</div>`;
+}
+
+/* ---------- events ---------- */
+function bind(){
+  const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+  const qn=document.getElementById('qn');if(qn)qn.oninput=()=>{S.qn=Math.max(1,Math.min(100,+qn.value||30));$('#pt').value=promptText(cur())};
+  on('logo',()=>go({n:'home'}));on('add',()=>go({n:'add',d:today(),back:S.view}));
+  on('rnd',()=>{if(!S.exprs.length){S.notice='먼저 표현을 등록하세요.';return render()}
+    const x=S.exprs[Math.floor(Math.random()*S.exprs.length)];S.cur=null;go({n:'prac',id:x.id})});
+  on('wr',()=>go({n:'wrong'}));on('pg',()=>{S.pgOpen=!S.pgOpen;render()});on('pcl',()=>{S.pgOpen=false;render()});
+  on('pcp',()=>{const t=$('#ppt');t.select();try{navigator.clipboard.writeText(t.value).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(_){}}$('#pcp').textContent='복사됨 ✓ (안 되면 길게 눌러 복사)'});
+  on('bk',()=>{const v=S.view;S.cur=null;go(v.n==='hist'?{n:'prac',id:v.id}:v.n==='prac'?{n:'day',d:S.exprs.find(e=>e.id===v.id)?.date||''}:v.back||{n:'home'})});
+  on('addd',()=>go({n:'add',d:S.view.d,back:S.view}));
+  on('fs',submitAdd);on('s1',()=>selfDone(1));on('s0',()=>selfDone(0));on('sb',startBank);on('cp',copyP);on('ji',importJ);on('pm',()=>{S.month--;if(S.month<0){S.month=11;S.year--}render()});on('nm',()=>{S.month++;if(S.month>11){S.month=0;S.year++}render()});on('tdy',()=>{const n=new Date();S.year=n.getFullYear();S.month=n.getMonth();render()});on('gen',gen);on('sub',submit);on('hs',()=>go({n:'hist',id:S.view.id}));
+  on('nxt',()=>{S.qi++;S.cur=S.qs[S.qi];render()});on('more',gen);
+  on('fin',()=>{S.cur=null;go({n:'day',d:S.exprs.find(e=>e.id===S.view.id).date})});
+  on('gp',()=>{S.cur=null;go({n:'prac',id:S.view.id})});
+  on('ed',editEx);
+  on('dl',async()=>{if(!S.armDel){S.armDel=1;document.getElementById('dl').textContent='정말 삭제? 다시 누르면 삭제됩니다';return}
+    S.armDel=0;const d=S.exprs.find(e=>e.id===S.view.id).date;await remove(S.view.id);go({n:'day',d})});
+  document.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>go({n:'day',d:e.dataset.d}));
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async ev=>{ev.stopPropagation();if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='삭제?';return}await remove(b.dataset.del);render()});
+  document.querySelectorAll('[data-ex]').forEach(e=>e.onclick=()=>{S.cur=null;go({n:'prac',id:e.dataset.ex})});
+  document.querySelectorAll('[data-wr]').forEach(e=>e.onclick=()=>{const[id,i]=e.dataset.wr.split('|');
+    const x=S.exprs.find(q=>q.id===id),t=att(x)[+i];S.qs=[{ko:t.ko,en:t.model,redo:+i}];S.qi=0;S.cur=S.qs[0];go({n:'prac',id})});
+}
+async function submitAdd(){
+  const d=$('#fd').value,lines=$('#ft').value.split('\n').map(s=>s.trim()).filter(Boolean),memo=$('#fm').value.trim();
+  if(!d||!lines.length){S.notice='날짜와 표현을 입력하세요.';return render()}
+  for(const l of lines){const[t,m]=l.split('|').map(s=>s.trim());
+    const x={id:uid(),date:d,text:t,meaning:m||'',memo,attempts:[],created:Date.now()};
+    S.exprs.push(x);await save(x)}
+  S.notice='';go({n:'day',d});
+}
+async function editEx(){
+  const x=S.exprs.find(e=>e.id===S.view.id);
+  const t=prompt?null:null; // prompt() is blocked in published pages, so edit inline
+  document.querySelector('.card').insertAdjacentHTML('beforeend',`<div class="hist"><label class="mu">표현</label><input id="et" value="${esc(x.text)}">
+   <label class="mu">의미</label><input id="em" value="${esc(x.meaning)}"><label class="mu">메모</label><input id="eo" value="${esc(x.memo||'')}">
+   <label class="mu">날짜</label><input type="date" id="edt" value="${x.date}" style="max-width:200px">
+   <div class="row" style="margin-top:8px"><button class="pri" id="es">저장</button></div></div>`);
+  $('#es').onclick=async()=>{Object.assign(x,{text:$('#et').value.trim()||x.text,meaning:$('#em').value.trim(),memo:$('#eo').value.trim(),date:$('#edt').value||x.date});
+    await save(x);render()};
+}
+async function ai(prompt){
+  if(!S.sample){throw new Error('AI 기능을 사용할 수 없는 환경입니다.')}
+  return S.sample.json(prompt);
+}
+async function gen(){
+  const x=S.exprs.find(e=>e.id===S.view.id);S.busy=true;render();
+  const past=att(x).slice(-8).map(t=>t.model).join(' / ');
+  try{
+    const r=await ai(`You are an English tutor for a Korean learner. Target expression: "${x.text}"${x.meaning?` (meaning: ${x.meaning})`:''}.
+Create 5 natural, native-sounding English sentences that each contain this expression correctly, each in a clearly different situation (daily life, work, travel, relationships, school...) and with different sentence structures. Avoid repeating these earlier sentences: ${past||'none'}.
+For each, also write a natural Korean sentence (the question) that the learner will translate back into English using the expression.
+Return ONLY JSON: [{"ko":"...","en":"..."}] with exactly 5 items.`);
+    S.qs=r.slice(0,5);S.qi=0;S.cur=S.qs[0];
+  }catch(e){S.notice='문제 생성에 실패했습니다: '+(e.message||'다시 시도해 주세요.')}
+  S.busy=false;render();
+}
+async function submit(){
+  const x=S.exprs.find(e=>e.id===S.view.id),p=S.cur,u=$('#ans').value.trim();
+  if(!u)return;p.user=u;
+  if(!S.sample){p.res={self:1,model:p.en,feedback:p.note?'💡 '+p.note:'',score:'-',ok:null};render();return}
+  S.busy=true;render();
+  try{
+    const r=await ai(`You grade an English translation by a Korean learner. Target expression: "${x.text}".
+Korean prompt: "${p.ko}"
+Reference sentence: "${p.en}"
+Learner's answer: "${u}"
+Judge: 1) meaning conveyed 2) grammar 3) correct use of the target expression 4) naturalness 5) would a native speaker say it.
+Return ONLY JSON: {"score":0-100,"ok":true if score>=70 AND the target expression is correctly used,"model":"best model answer in English (may equal the reference)","feedback":"Korean explanation with sections: 비교(내 답 vs 모범 답안), 문법 오류, 표현 사용 평가, 더 자연스러운 대체 표현, 이 표현을 쓰는 이유와 문장 구조. Be specific and kind."}`);
+    p.res={score:Math.round(r.score),ok:!!r.ok,model:r.model,feedback:r.feedback};
+    const rec={ko:p.ko,user:u,model:r.model,feedback:r.feedback,ok:!!r.ok,ts:Date.now()};
+    x.attempts=att(x);x.attempts.push(rec);
+    if(r.ok&&p.redo!=null&&x.attempts[p.redo])x.attempts[p.redo].fixed=true;
+    await save(x);
+  }catch(e){p.res={self:1,model:p.en,feedback:'AI 채점을 쓸 수 없어 직접 비교해 주세요.'+(p.note?'\n💡 '+p.note:''),score:'-',ok:null}}
+  S.busy=false;render();
+}
+const cur=()=>S.exprs.find(e=>e.id===S.view.id);
+function promptText(x){return `아래 영어 표현을 사용한 영어 예문 ${S.qn}개를 만들고, 각 예문의 자연스러운 한국어 해석을 JSON으로만 출력해 주세요. (설명이나 마크다운 없이 JSON만)\n표현: ${x.text}${x.meaning?' ('+x.meaning+')':''}\n조건: 표현이 반드시 포함된 원어민다운 문장 / 일상·회사·여행 등 서로 다른 상황 / 문장 구조도 다양하게\n형식: {"expression":"${x.text}","questions":[{"ko":"한국어 해석 문장","en":"영어 모범 답안","note":"표현 사용 팁(한국어)"}]}`}
+function jsonPanel(x){
+  const b=x.bank||[],left=b.filter(q=>!att(x).some(t=>t.ko===q.ko)).length;
+  return `<div><b>① 문제 JSON 만들기</b><p class="mu">아래 프롬프트를 복사해 Claude나 ChatGPT에 붙여넣고, 나온 JSON 전체를 ②에 붙여넣으세요. </p><label class="mu">한 번에 받을 문제 수 <input id="qn" type="number" min="1" max="100" value="${S.qn}" style="width:80px"></label>
+  <textarea id="pt" readonly>${esc(promptText(x))}</textarea><button id="cp" style="margin-top:6px">프롬프트 복사</button></div>
+  <div style="margin-top:14px"><b>② 받은 JSON 붙여넣기</b><textarea id="jt" placeholder='{"expression":"...","questions":[{"ko":"...","en":"..."}]}'></textarea>
+  <div class="row" style="margin-top:6px"><button class="pri" id="ji">문제 불러오기</button>${b.length?`<button class="pri" id="sb">▶ 문제 풀기 (남은 ${left}/${b.length})</button>`:''}</div></div>`;
+}
+function copyP(){const t=$('#pt');t.select();try{navigator.clipboard.writeText(t.value).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(_){}}
+  $('#cp').textContent='복사됨 ✓ (안 되면 길게 눌러 복사)'}
+async function importJ(){
+  const x=cur(),raw=$('#jt').value;let d;
+  try{const s=raw.replace(/```(?:json)?/gi,'').trim();const a=s.search(/[\[{]/),b=Math.max(s.lastIndexOf('}'),s.lastIndexOf(']'));d=JSON.parse(s.slice(a,b+1))}
+  catch(e){S.notice='JSON을 읽을 수 없습니다. AI가 만든 JSON 전체를 그대로 붙여넣어 주세요.';return render()}
+  const arr=Array.isArray(d)?d:(d.questions||d.items||[]);
+  const q=arr.map(o=>({ko:String(o.ko||o.korean||o.kr||o.question||'').trim(),en:String(o.en||o.english||o.answer||'').trim(),note:String(o.note||o.tip||'').trim()})).filter(o=>o.ko&&o.en);
+  if(!q.length){S.notice='문제를 찾지 못했습니다. ko, en 항목이 있는지 확인해 주세요.';return render()}
+  x.bank=x.bank||[];let n=0;for(const o of q)if(!x.bank.some(b=>b.ko===o.ko)){x.bank.push(o);n++}
+  await save(x);S.notice=n+'개 문제를 불러왔습니다. “문제 풀기”를 눌러 시작하세요.';render();
+}
+function startBank(){const x=cur(),b=x.bank||[];let q=b.filter(q=>!att(x).some(t=>t.ko===q.ko));if(!q.length)q=b;
+  S.notice='';S.qs=q.map(a=>({...a}));S.qi=0;S.cur=S.qs[0];render()}
+function selfDone(ok){
+  const x=cur(),p=S.cur;p.res.ok=!!ok;
+  x.attempts=att(x);x.attempts.push({ko:p.ko,user:p.user,model:p.en,feedback:p.res.feedback,ok:!!ok,ts:Date.now()});
+  if(ok&&p.redo!=null&&x.attempts[p.redo])x.attempts[p.redo].fixed=true;
+  save(x).then(render);
+}
+init();
+
+})();</script>
+<script>
+
+const $=s=>document.querySelector(s),app=$('#app');
+const FW=new Set('a an the to of in on at for and or but so if as is are was were be been am do does did will would can could should shall may might it its this that these those with from by about into than then there their they he she we you i me my your our his her not no have has had what who how which when while just also very'.split(' '));
+const DEFAULT=`Have you ever sat in a doctor’s office for hours despite having an appointment at a specific time, has the hotel turned down your reservation because it’s full? Or have you been bumped off a flight that you paid for? These are all symptoms of overbooking, a practice where businesses and institutions sell or book more than their full capacity. While often infuriating for the customer, overbooking happens because it increases profits while also letting businesses optimize their resources. They know that not everyone will show up to their appointments, reservations and flights, so they make more available than they actually have to offer. Airlines are the classical example, partially because it happens so often, about 50000 people get bumped off their flights each year. That figure comes at little surprise to the airlines themselves, which used statistics to determine exactly how many tickets to sell. It’s a delicate operation, sell too few and they’re wasting seats, sell too many and they pay penalties, money, free flights, hotel stays and annoyed customers. So here’s a simplified version of how their calculations work. Airlines have collected years worth of information about who does and doesn’t show up for certain flights. They know, for example, that on a particular route, the probability that each individual customer will show up on time is 90 percent. For the sake of simplicity, will assume that every customer is traveling individually rather than as families or groups, then if there are 180 seats on the plane and they sell 180 tickets, the most likely result is that 162 passengers will board. But of course, you could also end up with more passengers or fewer. The probability for each value is given by what’s called a binomial distribution, which peaks at the most likely outcome. Now let’s look at the revenue. The airline makes money from each ticket buyer and loses money for each person who gets bumped. Let’s say a ticket costs 250 dollars and isn’t exchangeable for a later flight and the cost of bumping a passenger is 800 dollars. These numbers are just for the sake of example. Actual amounts vary considerably. So here, if you don’t sell any extra tickets, you make 45000 dollars. If you sell 15 extras and at least 15 people are no shows, you make forty eight thousand seven hundred fifty dollars. That’s the best case. In the worst case, everyone shows up, 15 unlucky passengers get bumped and the revenue will only be thirty six thousand seven hundred fifty dollars, even less than if you only sold 180 tickets in the first place. But what matters isn’t just how good or bad a scenario is financially, but how likely it is to happen. So how likely is each scenario? We can find out by using the binomial distribution in this example, the probability of exactly 195 passengers boarding is almost zero percent. The probability of exactly 184 passengers boarding is one point one one percent and so on. Multiply these probabilities by the revenue for each case, add them all up and subtract the sum from the earnings by 195 sold tickets and you get the expected revenue for selling 195 tickets. By repeating this calculation for various numbers of extra tickets, the airline can find the one likely to yield the highest revenue in this example. That’s 198 tickets from which the airline will probably make forty eight thousand seven hundred seventy four dollars, almost 4000 more than without overbooking. And that’s just for one flight. Multiply that by a million flights per airline per year. And overbooking adds up fast. Of course, the actual calculation is much more complicated airlines apply many factors to create even more accurate models, but should they? Some argue that overbooking is unethical. You’re charging two people for the same resource. Of course, if you’re 100 percent sure someone won’t show up, it’s fine to sell their seat. But what if you’re only 95 percent sure, 75 percent. Is there a number that separates being unethical from being practical?`;
+const LV={easy:['Easy','초급','힌트 많음 · 속도 조절'],normal:['Normal','중급','주요 단어 힌트 일부'],hard:['Hard','고급','힌트 없음 · 토익 방식'],expert:['Expert','실전','1.0배속 · 문장당 2회 · 일괄 채점']};
+let S={one:[],sents:[],ans:[],i:0,lv:'easy',rate:1,loop:false,plays:[],res:null,warn:false,retest:false,src:DEFAULT,only:false};
+let SAVED=null;const saveS=()=>{try{localStorage.setItem('dstate',JSON.stringify({src:S.src,lv:S.lv,rate:S.rate,ses:(S.sents.length&&!S.res)?{sents:S.sents,ans:S.ans,i:S.i,one:S.one,retest:S.retest}:null}))}catch(e){}};
+try{const j=JSON.parse(localStorage.getItem('dstate')||'null');if(j){if(typeof j.src==='string')S.src=j.src;if(LV[j.lv])S.lv=j.lv;if([.75,1,1.25,1.5].includes(j.rate))S.rate=j.rate;SAVED=(j.ses&&Array.isArray(j.ses.sents)&&j.ses.sents.length)?j.ses:null}}catch(e){}
+function pend(){return(S.sents.length&&!S.res)?{sents:S.sents,i:S.i}:SAVED}
+function resume(){if(!(S.sents.length&&!S.res)&&SAVED){S.sents=SAVED.sents;S.ans=SAVED.ans||SAVED.sents.map(()=>'');S.i=Math.min(SAVED.i||0,SAVED.sents.length-1);S.one=SAVED.one||[];S.retest=!!SAVED.retest;S.plays=[];S.res=null;S.warn=false;S.loop=false;S.only=false;SAVED=null}study()}
+let wrong=[];try{wrong=JSON.parse(localStorage.getItem('dwrong')||'[]')}catch(e){}
+const saveW=()=>{try{localStorage.setItem('dwrong',JSON.stringify(wrong))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const split=t=>t.replace(/\s+/g,' ').trim().split(/(?<=[.?!])\s+/).filter(x=>x.length>1);
+const TTS='speechSynthesis' in window;
+function pick0(){const v=speechSynthesis.getVoices();return v.find(x=>x.lang==='en-US'&&/Google|Samantha|Aria|Jenny|Natural/.test(x.name))||v.find(x=>x.lang==='en-US')||v.find(x=>x.lang.startsWith('en'))}
+const MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const AU=new Audio();AU.preload='auto';AU.setAttribute('playsinline','');
+let SPK=0;
+function setEng(m){const e=document.getElementById('eng');if(e)e.textContent=m}
+function savedV(){try{return localStorage.getItem('dvoice')}catch(e){return null}}
+function engine(){const n=savedV();if(n==='online')return'online';if(n)return TTS?'browser':'online';if(MOB)return'online';if(TTS){loadV();if(VOICES.length)return'browser'}return'online'}
+function stopAll(){SPK++;try{stopRec()}catch(e){}AU.onended=null;AU.onerror=null;AU.onplaying=null;try{AU.pause()}catch(e){}try{if(TTS)speechSynthesis.cancel()}catch(e){}}
+function chunk(t){const out=[];let cur='';t.replace(/\s+/g,' ').trim().split(/(?<=[,;:.?!])\s+/).forEach(p=>{if((cur+' '+p).trim().length<=180)cur=(cur+' '+p).trim();else{if(cur)out.push(cur);cur=p;while(cur.length>180){let k=cur.lastIndexOf(' ',180);if(k<50)k=180;out.push(cur.slice(0,k));cur=cur.slice(k).trim()}}});if(cur)out.push(cur);return out}
+function speakBrowser(t,r,loop,id){if(!TTS)return;const u=new SpeechSynthesisUtterance(t);const v=pick();setEng('📱 지금 재생: 기기 기본 음성 ('+(v?v.name:'기본')+')');u.lang=v?v.lang:'en-US';u.rate=r;if(v)u.voice=v;u.onend=()=>{if(loop&&S.loop&&!S.res&&id===SPK)setTimeout(()=>{if(id===SPK&&S.loop)speak(t,r,true)},700)};speechSynthesis.cancel();setTimeout(()=>{if(id!==SPK)return;try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u)},80)}
+function speakOnline(t,r,loop,id){const parts=chunk(t);let k=0;
+const fail=()=>{if(id!==SPK)return;setEng('⚠️ 온라인 음성 연결 실패 → 기기 기본 음성으로 대체됨');if(TTS)speakBrowser(parts.slice(Math.max(0,k-1)).join(' '),r,loop,id)};
+const next=()=>{if(id!==SPK)return;if(k>=parts.length){if(loop&&S.loop&&!S.res)setTimeout(()=>{if(id===SPK&&S.loop)speak(t,r,true)},700);return}
+AU.onended=next;AU.onerror=fail;AU.onplaying=()=>{if(id===SPK)setEng('🌐 지금 재생: 온라인 AI 음성')};
+AU.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&total=1&idx=0&textlen='+parts[k].length+'&q='+encodeURIComponent(parts[k]);k++;
+AU.defaultPlaybackRate=r;AU.playbackRate=r;AU.preservesPitch=true;AU.webkitPreservesPitch=true;
+const p=AU.play();if(p&&p.catch)p.catch(fail)};next()}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let REC=null,RUN=false,WANT=false,RT=0,LASTRES=0,FAILS=0,IDLE=0,WAIT=0,LOG=[],MSG='';
+const CTX={base:'',got:false,fatal:''};
+function lg(x){LOG.push(x);if(LOG.length>6)LOG.shift();micUI(WANT,MSG)}
+function micUI(on,msg){MSG=msg||'';const b=document.getElementById('mic'),m=document.getElementById('micst');if(b){b.classList.toggle('on',on);b.textContent=on?'⏹ 음성 입력 끄기':'🎤 음성으로 입력'}if(m)m.innerHTML=(MSG?esc(MSG)+'<br>':'')+(LOG.length?'<span style="opacity:.6;font-size:11px">상태: '+esc(LOG.join(' → '))+'</span>':'')}
+function getRec(){
+if(REC)return REC;
+const r=new SR();r.continuous=false;r.interimResults=true;r.maxAlternatives=1;
+r.onstart=()=>{RUN=true;lg('start');micUI(true,'🎤 듣는 중… 말이 끊겨도 계속 인식해요 (끄려면 버튼을 누르세요)')};
+r.onaudiostart=()=>lg('audio');r.onspeechstart=()=>lg('speech');
+r.onresult=e=>{const t=document.getElementById('in');if(!WANT||!t||t.readOnly)return;if(!CTX.got)lg('result');CTX.got=true;LASTRES=Date.now();FAILS=0;let fin='',it='';for(let i=0;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=(fin?' ':'')+x[0].transcript.trim();else it+=x[0].transcript}
+const txt=[CTX.base,fin,it.trim()].filter(Boolean).join(' ');t.value=txt;S.ans[S.i]=txt;S.warn=false;upd()};
+r.onerror=e=>{lg('error:'+e.error);const m={'not-allowed':'마이크 권한이 꺼져 있어요. 설정에서 이 사이트의 마이크를 허용해 주세요. (카카오톡 등 앱 안의 브라우저라면 Safari로 열어 주세요)','service-not-allowed':'음성 인식이 꺼져 있어요. 아이폰은 설정 → 일반 → 키보드 → 받아쓰기 활성화를 확인해 주세요.','audio-capture':'마이크를 찾을 수 없어요.'};if(m[e.error])CTX.fatal=m[e.error]};
+r.onend=()=>{RUN=false;lg('end');const f=CTX.fatal;CTX.fatal='';if(f){stopRec(f);return}if(!WANT)return;
+if(!CTX.got){FAILS++;if(FAILS>=6){stopRec('음성 인식이 계속 끊겨서 멈췄어요. 버튼을 눌러 다시 시작해 주세요. 계속 안 되면 키보드의 🎤(받아쓰기) 버튼을 쓰세요.');return}}
+RT=setTimeout(recBegin,CTX.got?200:700)};
+return REC=r}
+function stopRec(msg){WANT=false;clearTimeout(RT);clearInterval(IDLE);if(REC&&RUN){try{REC.stop()}catch(e){}}micUI(false,msg||'')}
+function recBegin(){
+if(!WANT)return;const t=document.getElementById('in');if(!t||t.readOnly){stopRec();return}
+if(RUN){if(++WAIT>15){try{REC.abort()}catch(e){}RUN=false}RT=setTimeout(recBegin,200);return}
+WAIT=0;CTX.base=t.value.trim();CTX.got=false;CTX.fatal='';
+const r=getRec();r.lang='en-US';
+try{r.start()}catch(e){lg('throw:'+(e&&e.name));FAILS++;if(FAILS>=6)stopRec('음성 인식을 시작하지 못했어요. 페이지를 새로고침한 뒤 다시 눌러 주세요.');else RT=setTimeout(recBegin,600)}}
+function toggleMic(){
+if(WANT){stopRec();return}
+const t=document.getElementById('in');if(!t||t.readOnly)return;
+if(!SR){micUI(false,'이 브라우저는 음성 인식을 지원하지 않아요. 아이폰은 Safari, 안드로이드는 Chrome에서 열어 주세요. (키보드의 🎤 받아쓰기 버튼은 쓸 수 있어요)');return}
+stopAll();S.loop=false;LOG=[];
+try{AU.removeAttribute('src');AU.load()}catch(e){}
+WANT=true;FAILS=0;WAIT=0;LASTRES=Date.now();recBegin();
+IDLE=setInterval(()=>{if(WANT&&Date.now()-LASTRES>60000)stopRec('1분 동안 말이 없어 마이크를 껐어요.')},5000)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&WANT)stopRec()});
+function speak(t,r,loop){stopAll();const id=SPK;if(engine()==='online')speakOnline(t,r,loop,id);else speakBrowser(t,r,loop,id)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,.85)});
+if(TTS)speechSynthesis.onvoiceschanged=()=>{try{vsel()}catch(e){}};
+
+let PM=null,PKT='p';
+function pmonths(){const E=window.EETX?EETX.exprs():[];const s=new Set(E.map(x=>x.date.slice(0,7)));const d=new Date();s.add(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));return[...s].sort()}
+function dlgPrompt(L,y,m){return `아래는 내가 ${y}년 ${m}월에 학습한 영어 표현 ${L.length}개입니다. 이 표현들을 모두 자연스럽게 활용해서 두 사람의 영어 대화(다이얼로그)를 써 주세요.\n\n[조건]\n- 대상: TOEIC 900점대를 목표로 하는 학습자. TOEIC LC Part 3 스타일의 대화 (동료 간 회의 전후, 상사와 직원, 고객과 직원, 출장·일정·계약 문제 등)\n- 화자 2명(A, B), 12~16턴, 약 200~250단어, 하나의 흐름이 있는 상황\n- 위 표현을 모두 최소 1번 이상 문맥에 맞게 사용 (억지스럽지 않게)\n- 어휘: TOEIC 빈출 비즈니스 어휘 위주, 원어민이 실제로 쓰는 구어체 (축약형 사용 가능)\n- 마크다운·굵게 표시 없이 순수 텍스트로 작성\n\n[출력 순서]\n1) 영어 대화 (한 줄에 한 발화, "A:" "B:" 표시)\n2) 받아쓰기용 지문: 위 대화에서 화자 표시(A:, B:)를 뺀 순수 텍스트, 한 줄에 한 문장\n3) 한국어 해석\n4) 사용한 표현 목록 (표현 → 대화 속 문장)\n5) 대화에 쓴 TOEIC 빈출 어휘 10개 (단어 · 품사 · 뜻)\n\n[학습 표현]\n`+L.map(x=>'- '+x.text+(x.meaning?' ('+x.meaning+')':'')).join('\n')}
+function promptCard(){
+  const E=window.EETX?EETX.exprs():[],ms=pmonths();
+  if(!PM||!ms.includes(PM))PM=ms.includes('2026-12')?'2026-12':ms[ms.length-1];
+  const[y,m]=PM.split('-').map(Number),L=E.filter(x=>x.date.startsWith(PM)).sort((a,b)=>a.date<b.date?-1:1);
+  const txt=!L.length?'':PKT==='p'?EETX.passage(y,m-1):dlgPrompt(L,y,m);
+  return `<div class=card><h2>📝 ${m}월 학습 표현으로 지문 만들기</h2><div class=row><select style="font:inherit;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)" onchange="PM=this.value;home()">${ms.map(k=>`<option value="${k}" ${k===PM?'selected':''}>${k.replace('-','년 ')}월</option>`).join('')}</select><button class="${PKT==='p'?'pri':''}" onclick="PKT='p';home()">영어 지문</button><button class="${PKT==='d'?'pri':''}" onclick="PKT='d';home()">대화(다이얼로그)</button></div>${L.length?`<p class=mu style="margin:8px 0">등록한 표현 ${L.length}개가 프롬프트에 들어 있습니다. 복사해 Claude나 ChatGPT에 붙여넣고, 나온 지문을 아래 “1. 지문”에 붙여넣으세요.</p><textarea id=ptx readonly rows=9 style="font-size:13px">${esc(txt)}</textarea><div class=row style="margin-top:8px"><button class=pri onclick="cpP(this)">프롬프트 복사</button></div>`:`<p class=mu>이 달에 등록한 표현이 없습니다. 표현 트래커 탭에서 먼저 등록해 주세요.</p>`}</div>`}
+function cpP(b){const t=$('#ptx');t.select();try{navigator.clipboard.writeText(t.value).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(_){}}b.textContent='복사됨 ✓ (안 되면 길게 눌러 복사)'}
+function home(){stopAll();const n=split(S.src).length;
+app.innerHTML=`<h1>🎧 영어 받아쓰기</h1><p class=mu>음성만 듣고 한 문장씩 받아쓰세요. 제출 전에는 원문이 보이지 않습니다.</p>
+
+<div class=card><h2>1. 지문</h2><textarea id=src spellcheck=false>${esc(S.src)}</textarea><div class=row style="margin-top:8px;justify-content:space-between"><span class=mu id=sc>${n}문장</span><button onclick="clearSrc(this)">🗑 지문 비우기</button></div></div>
+${promptCard()}
+<div class=card><h2>2. 난이도</h2><div class=row>${Object.keys(LV).map(k=>`<button class="lv ${S.lv===k?'on':''}" onclick="S.lv='${k}';saveS();home()">${LV[k][0]} · ${LV[k][1]}<small>${LV[k][2]}</small></button>`).join('')}</div></div>
+<div class=card><h2>🔊 음성</h2><div class=row><select id=vs style="flex:1;min-width:180px;font:inherit;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)"></select><button onclick="vtest()">미리듣기</button></div><div class=mu id=eng style="margin-top:6px;font-size:13px"></div><p class=mu style="margin:8px 0 0">폰에서는 “온라인 AI 음성”이 가장 안정적이에요(인터넷 필요). PC는 이름에 Natural·Online이 붙은 음성이 자연스러워요. 고른 음성은 저장됩니다.</p></div>
+<div class=card><h2>3. 한글 해석·표현 가져오기 (선택)</h2><p class=mu style="margin:0 0 8px">새 지문의 번역·표현 해설·TOEIC 문제를 Claude에게 한 번에 받아 붙여넣으세요. (채점 자체는 지문만 바꾸면 바로 맞춰집니다.)</p><button onclick="cp()">① Claude 요청문 복사</button><textarea id=cj rows=3 placeholder="② Claude가 준 JSON을 여기에 붙여넣기" style="font-size:13px;margin-top:8px"></textarea><div class=row style="margin-top:8px"><button onclick="imp()">③ 적용</button><span id=cm class=mu>${Object.keys(CK.ko).length?`적용 중: 번역 ${Object.keys(CK.ko).length}문장 · 표현 ${CK.ex.length}개`:''}</span></div></div>
+<div class=row>${(()=>{const p=pend();return p?`<button class="pri play" onclick="resume()">▶ 이어서 하기 (${p.i+1}/${p.sents.length})</button>`:''})()}<button class="pri play" onclick="go()">시작하기</button><button class=play onclick="S.prev='home';notes()">📒 표현 노트</button><button class=play onclick="quiz()">📝 TOEIC 문제 (${(CK.q||[]).length})</button>${wrong.length?`<button onclick="retest()">오답노트 재시험 (${wrong.length})</button><button onclick="if(S.cw){wrong=[];saveW();S.cw=0;home()}else{S.cw=1;this.textContent='한 번 더 누르면 비웁니다'}">오답노트 비우기</button>`:''}</div>`;
+$('#src').oninput=e=>{S.src=e.target.value;saveS();$('#sc').textContent=split(S.src).length+'문장'};vsel()}
+function begin(list,rt){SAVED=null;S.sents=list;S.ans=list.map(()=>'');S.i=0;S.plays=[];S.res=null;S.one=[];S.retest=rt;S.warn=false;S.loop=false;S.only=false;study()}
+function go(){const l=split(S.src);if(!l.length)return;begin(l,false)}
+function retest(){begin([...wrong],true)}
+function hint(s){if(S.lv==='hard'||S.lv==='expert')return'';return s.split(' ').map((w,k)=>{const c=w.replace(/[^\w']/g,'').toLowerCase(),h=(k*7+c.length*3)%10;const show=S.lv==='easy'?h<6:(!FW.has(c)&&h<5);return show?esc(w):'_'.repeat(Math.max(3,c.length))}).join(' ')}
+function study(){const L=LV[S.lv],ex=S.lv==='expert',h=hint(S.sents[S.i]);
+app.innerHTML=`<div class="row sp"><span class="row"><button id=hm onclick="goHome()">🏠 홈</button><button onclick="S.prev='study';notes()">📒 노트</button><span class=badge>${L[0]} · ${L[1]}</span></span><b id=cnt></b></div><div class=bar><i id=pb></i></div>
+<div class=card>${h?`<div class=hint>${h}</div>`:''}
+<div class=row><button class="pri play" id=pl onclick="play()">▶ 재생</button><button id=lp onclick="S.loop=!S.loop;if(!S.loop)stopAll();else play();upd()" ${ex?'disabled':''}>🔁 반복</button><button onclick="stopAll()">■ 정지</button><span class=mu id=pi></span></div><div class=mu id=eng style="font-size:12px;margin-top:4px"></div>
+<div class=row style="margin:10px 0"><span class=mu>속도</span>${[.75,1,1.25,1.5].map(r=>`<button class="sr ${S.rate===r&&!ex?'on':''}" data-r="${r}" ${ex?'disabled':''} onclick="S.rate=${r};upd()">${r}x</button>`).join('')}</div>
+<textarea id=in rows=3 placeholder="들리는 문장을 영어로 입력하세요 (Enter: 채점 / 다음 문장)" autocapitalize=off autocorrect=off autocomplete=off spellcheck=false lang=en inputmode=text></textarea><div class=row style="margin-top:10px"><button id=mic onclick="toggleMic()">🎤 음성으로 입력</button>${ex?'':'<button class=pri id=g1 onclick="one()">✔ 이 문장 채점</button>'}</div><div class=mu id=micst style="font-size:13px;margin-top:6px"></div><div id=fb></div></div>
+<div class="row sp"><button onclick="mv(-1)" id=pv>← 이전</button><button onclick="mv(1)" id=nx>다음 →</button></div>
+<div class=row style="margin-top:14px"><button class="pri play" onclick="submit()">제출하고 채점</button><span class=no id=wr></span></div>`;
+const t=$('#in');t.value=S.ans[S.i]||'';showFb();t.oninput=()=>{S.ans[S.i]=t.value;S.warn=false;upd()};
+t.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(S.lv!=='expert'&&!S.one[S.i]&&t.value.trim())one();else if(S.i<S.sents.length-1)mv(1)}};upd();if(!/Android|iPhone/.test(navigator.userAgent))t.focus()}
+function upd(){saveS();const n=S.sents.length,d=S.ans.filter(a=>a&&a.trim()).length,p=S.plays[S.i]||0,ex=S.lv==='expert';
+$('#cnt').textContent=`문장 ${S.i+1} / ${n} · 입력 ${d}/${n}`;$('#pb').style.width=d/n*100+'%';
+$('#pl').disabled=ex&&p>=2;$('#pi').textContent=ex?`재생 ${p}/2회`:'';
+$('#lp').classList.toggle('on',S.loop);document.querySelectorAll('.sr').forEach(b=>b.classList.toggle('on',!ex&&+b.dataset.r===S.rate));
+$('#pv').disabled=S.i===0;$('#nx').disabled=S.i===n-1;$('#wr').textContent=S.warn?`빈 문장 ${n-d}개가 있어요. 한 번 더 누르면 제출됩니다.`:''}
+function play(){const ex=S.lv==='expert';if(ex&&(S.plays[S.i]||0)>=2)return;S.plays[S.i]=(S.plays[S.i]||0)+1;speak(S.sents[S.i],ex?1:S.rate,S.loop&&!ex);upd()}
+function mv(d){stopAll();S.loop=false;S.i=Math.max(0,Math.min(S.sents.length-1,S.i+d));study()}
+function showFb(){const r=S.one[S.i],t=$('#in'),g=$('#g1'),mc=$('#mic');if(mc)mc.disabled=!!r;if(!r){t.readOnly=false;if(g)g.disabled=false;$('#fb').innerHTML='';return}t.readOnly=true;if(g)g.disabled=true;$('#fb').innerHTML=item(r)+'<div class=row style="margin-top:10px"><button onclick="S.one[S.i]=null;showFb();$(\'#in\').focus()">✏️ 수정해서 다시 채점</button>'+(S.i<S.sents.length-1?'<button class=pri onclick="mv(1)">다음 문장 →</button>':'')+'</div>'}
+function one(){const u=S.ans[S.i]||'';if(!u.trim()){$('#fb').innerHTML='<p class=no>먼저 문장을 입력하세요.</p>';return}stopAll();S.loop=false;const r=gr(S.sents[S.i],u);S.one[S.i]=r;const x=wrong.indexOf(r.s);if(r.ok){if(x>=0)wrong.splice(x,1)}else if(x<0)wrong.push(r.s);saveW();showFb();upd()}
+const EX=[
+['turn down','turn(s|ed|ing)? down','거절하다 / (소리·온도를) 줄이다','The hotel turned down my reservation.'],
+['bump / get bumped (off)','bump(s|ed|ing)?','(초과 예약으로) 탑승·이용을 거부하다, 거부당하다','Fifty thousand people get bumped off their flights.'],
+['show up','show(s|ed|ing)? up','나타나다, 참석하다','Not everyone will show up to their appointments.'],
+['no-show','no[ -]?shows?','예약하고 나타나지 않는 사람','Airlines expect a few no-shows on every flight.'],
+['add up','add(s|ed|ing)? up','합산하다 / 조금씩 쌓여 큰 규모가 되다','Small savings add up fast.'],
+['find out','(find|finds|found|finding) out','알아내다, 알게 되다','We can find out by using a simple formula.'],
+['end up (with)','end(s|ed|ing)? up','결국 ~하게 되다','You could end up with more passengers or fewer.'],
+['for the sake of','for the sake of','~을 위해서, ~을 위한 목적으로','For the sake of simplicity, we assume this.'],
+['in the first place','in the first place','애초에, 처음부터','Why did you buy it in the first place?'],
+['peak at','peak(s|ed|ing)? at','~에서 정점에 이르다','The curve peaks at the most likely outcome.'],
+['on time','on time','시간에 맞춰, 정각에','Each customer will show up on time.'],
+['(little / no) surprise','little surprise|no surprise','놀랍지 않다 (come as no surprise)','The result came as no surprise.'],
+['best / worst case','(best|worst) case','최선 / 최악의 경우','In the worst case, everyone shows up.'],
+['at least','at least','적어도, 최소한','At least 15 people are no shows.'],
+['and so on','and so on','~등등, 기타 등등','The probability is 1.11 percent, and so on.'],
+['of course','of course','물론, 당연히','Of course, the real calculation is more complex.'],
+['make / lose money','(make|makes|made|making|lose|loses|lost|losing) money','돈을 벌다 / 돈을 잃다','The airline makes money from each ticket.'],
+['look up','look(s|ed|ing)? up','(정보를) 찾아보다','I looked up the word in a dictionary.'],
+['look into','look(s|ed|ing)? into','~을 조사하다, 살펴보다','We will look into the problem.'],
+['figure out','figure(s|d)? out|figuring out','~을 알아내다, 이해하다','I can’t figure out the answer.'],
+['carry out','carr(y|ies|ied|ying) out','수행하다, 실행하다','They carried out a survey.'],
+['set up','set(s|ting)? up','설치하다, 준비하다, 설립하다','We set up a meeting for Monday.'],
+['take off','(take|takes|took|taking) off','이륙하다 / (옷을) 벗다 / 급성장하다','The plane takes off at nine.'],
+['run out of','(run|runs|ran|running) out of','~이 바닥나다','We ran out of time.'],
+['come up with','(come|comes|came|coming) up with','(아이디어 등을) 생각해내다','She came up with a great plan.'],
+['deal with','deal(s|t|ing)? with','~을 다루다, 처리하다','How do you deal with delays?'],
+['point out','point(s|ed|ing)? out','지적하다, 가리키다','He pointed out a mistake.'],
+['turn out','turn(s|ed|ing)? out','(결과적으로) ~로 드러나다, 판명되다','It turned out to be true.'],
+['call off','call(s|ed|ing)? off','취소하다','They called off the meeting.'],
+['check in / out','check(s|ed|ing)? (in|out)','체크인하다 / 체크아웃하다, 확인해 보다','Please check in two hours early.'],
+['look forward to','look(s|ed|ing)? forward to','~을 기대하다','I look forward to hearing from you.'],
+['make up for','(make|makes|made|making) up for','~을 보상하다, 만회하다','Extra work made up for the loss.']
+];
+const expr0=s=>{const l=' '+s.toLowerCase().replace(/’/g,"'")+' ',h=EX.filter(e=>new RegExp('[^a-z]('+e[1]+')[^a-z]').test(l));return '<div class=lab style="margin-top:10px">📘 구동사 · 표현</div>'+(h.length?`<ul class=err>${h.map(e=>`<li><b>${e[0]}</b> — ${e[2]}<br><span class=mu>예) ${e[3]}</span></li>`).join('')}</ul>`:'<div class=mu style="font-size:14px">이 문장에서 등록된 구동사·표현을 찾지 못했어요.</div>')};
+let N={seen:[],memo:{},del:[]};try{N=Object.assign(N,JSON.parse(localStorage.getItem('dnote')||'{}'))}catch(e){}
+const saveN=()=>{try{localStorage.setItem('dnote',JSON.stringify(N))}catch(e){}};
+const DEEP={
+'turn down':{i:'🏨 ✋ ❌',t:'turn(돌리다)+down(아래로). 볼륨 손잡이를 돌려 내리면 “줄이다”, 요청을 아래로 눌러 버리면 “거절하다”가 돼요.',e:[['The hotel turned down my reservation because it was full.','호텔이 만실이라 내 예약을 거절했다.'],['Could you turn down the music?','음악 소리 좀 줄여 주시겠어요?']],s:'reject, decline (더 격식 있는 표현)'},
+'bump / get bumped (off)':{i:'✈️ 🧍🧍🧍 ➜ 🚪 한 명 밀려남',t:'bump는 “툭 부딪쳐 밀어내다”. 좌석보다 승객이 많으면 한 명이 툭 밀려나는 장면을 떠올리세요. 밀려난 쪽은 get bumped.',e:[['I got bumped off the flight and received a voucher.','비행기에서 탑승을 거부당해 바우처를 받았다.'],['The airline bumped fifteen passengers.','항공사는 승객 15명의 탑승을 거부했다.']],s:'be denied boarding'},
+'show up':{i:'🚶 ➜ 📍 짠!',t:'show(보이다)+up(위로 드러나게). 약속 장소에 모습이 “짠” 하고 보이는 이미지예요. 도착했다는 뜻이지만 “나타났다”는 느낌이 강해요.',e:[['Only half of the guests showed up.','손님의 절반만 왔다.'],['She never showed up for the meeting.','그녀는 회의에 끝내 나타나지 않았다.']],s:'turn up, arrive, appear'},
+'no-show':{i:'🪑 ⬜ 빈자리',t:'no(없음)+show(나타남). 예약해 놓고 오지 않은 사람 또는 그런 상황이에요. 사람 한 명도 a no-show라고 해요.',e:[['Ten percent of customers are no-shows.','고객의 10%는 예약 부도 손님이다.'],['The clinic charges a fee for no-shows.','병원은 무단 불참에 요금을 부과한다.']],s:'absentee'},
+'add up':{i:'➕ ➕ ➕ ➜ 💰',t:'add(더하다)+up(위로). 작은 것들이 위로 쌓여 큰 덩어리가 되는 그림이에요. “앞뒤가 맞다”는 뜻으로도 써요(주로 부정문).',e:[['Small savings add up over time.','작은 저축도 시간이 지나면 쌓인다.'],['His story doesn’t add up.','그의 이야기는 앞뒤가 맞지 않는다.']],s:'accumulate, total'},
+'find out':{i:'🔍 ➜ 💡',t:'find(찾다)+out(밖으로). 숨겨져 있던 정보를 밖으로 끌어내 “새로 알게 되다”. 이미 있는 정보를 찾아보는 look up과 달라요.',e:[['We can find out by using a simple formula.','간단한 공식을 쓰면 알아낼 수 있다.'],['I found out that the flight was cancelled.','나는 항공편이 취소된 것을 알게 됐다.']],s:'discover, learn'},
+'end up (with)':{i:'🛣️ ➜ 🏁 (의도 없이 도착)',t:'end(끝나다)+up. 여러 과정을 거쳐 “결국 그 지점에 닿았다”는 뜻이에요. 계획하지 않은 결과에 자주 써요. 뒤에는 -ing, with, in 등이 와요.',e:[['We ended up staying home.','우리는 결국 집에 있게 됐다.'],['He ended up with a lot of debt.','그는 결국 많은 빚을 지게 됐다.']],s:'wind up, finish up'},
+'for the sake of':{i:'🎯 ➜ 🙏',t:'sake는 “이익·목적”. “~을 위해서, ~을 생각해서”라는 뜻이에요. for the sake of simplicity는 “단순하게 하려고”.',e:[['For the sake of simplicity, let’s ignore taxes.','단순화를 위해 세금은 무시하자.'],['He moved for the sake of his children.','그는 아이들을 위해 이사했다.']],s:'in order to, for the purpose of'},
+'in the first place':{i:'1️⃣ ⏮️ 맨 처음 자리로',t:'일이 시작된 “첫 자리”로 거슬러 올라가는 느낌이에요. 주로 문장 끝에서 “애초에, 처음부터”로 써요.',e:[['Why did you take the job in the first place?','애초에 왜 그 일을 맡았어요?'],['I shouldn’t have gone in the first place.','애초에 가지 말았어야 했어.']],s:'to begin with, originally'},
+'peak at':{i:'📈 ⛰️',t:'peak는 산봉우리. 그래프가 산꼭대기에 닿는 그림이에요. at 뒤에는 정점의 값이나 위치가 와요.',e:[['Sales peaked at 10,000 units in July.','판매량은 7월에 1만 개로 정점을 찍었다.'],['The curve peaks at the most likely outcome.','곡선은 가장 가능성 높은 결과에서 정점을 이룬다.']],s:'reach a peak, top out'},
+'on time':{i:'⏰ ✅ 정각',t:'on time은 “정시에”, in time은 “늦지 않게(마감 전에)”예요. 기차는 on time, 영화 시작 전 도착은 in time.',e:[['The train arrived on time.','기차는 정시에 도착했다.'],['We got there in time for the movie.','우리는 영화 시작 전에 도착했다.']],s:'punctually'},
+'best / worst case':{i:'😀 ↔ 😱',t:'가능한 경우 중 가장 좋은 쪽과 가장 나쁜 쪽. in the best/worst case, 또는 the best-case scenario로도 써요.',e:[['In the best case, we finish by Friday.','가장 잘되면 금요일까지 끝낸다.'],['In the worst case, everyone shows up.','최악의 경우 모두가 나타난다.']],s:'best-case / worst-case scenario'},
+'at least':{i:'⬆️ 최소선',t:'“적어도”. 숫자 앞에서는 최소 기준, 문장 앞에서는 “그나마 다행”이라는 뜻이에요.',e:[['You need at least two hours.','최소 두 시간은 필요해요.'],['At least no one was hurt.','적어도 다친 사람은 없었다.']],s:'no fewer than, minimum'},
+'figure out':{i:'🧩 ➜ 💡',t:'figure(숫자·형태)+out. 퍼즐을 맞추듯 “생각해서 답을 알아내다”. find out은 정보를 알게 되는 것, figure out은 스스로 해결해서 알아내는 것이에요.',e:[['I can’t figure out the answer.','나는 답을 모르겠다.'],['Let’s figure out how to fix it.','어떻게 고칠지 알아내 보자.']],s:'work out, solve'},
+'come up with':{i:'💭 ⬆️ 💡',t:'머릿속에서 아이디어가 위로 떠오르는 그림이에요. 아이디어·계획·해결책을 “생각해내다”.',e:[['She came up with a great plan.','그녀는 멋진 계획을 생각해냈다.'],['Can you come up with a better name?','더 좋은 이름을 떠올릴 수 있어요?']],s:'think of, devise'},
+'run out of':{i:'🧴 ➜ 🕳️ 바닥남',t:'run(달리다)+out(밖으로)+of. 가진 것이 밖으로 다 빠져나가 비게 되다. 주어는 사람, 뒤에는 바닥난 것이 와요.',e:[['We ran out of time.','우리는 시간이 다 떨어졌다.'],['The printer ran out of paper.','프린터에 종이가 떨어졌다.']],s:'use up, be out of'}
+};
+function seenAdd(h){let c=0;h.forEach(i=>{if(!N.seen.includes(i)){N.seen.push(i);c=1}});if(c)saveN()}
+const expr1=s=>{const l=' '+s.toLowerCase().replace(/’/g,"'")+' ',h=[];EX.forEach((e,i)=>{if(!N.del.includes(i)&&new RegExp('[^a-z]('+e[1]+')[^a-z]').test(l))h.push(i)});seenAdd(h);return '<div class=lab style="margin-top:10px">📘 구동사 · 표현 (눌러서 자세히 보기)</div>'+(h.length?`<div class=row style="margin-top:6px">${h.map(i=>`<button onclick="nt(${i})" style="padding:5px 10px">📒 <b>${EX[i][0]}</b> <span class=mu>${EX[i][2].split(/[,/]/)[0]}</span></button>`).join('')}</div>`:'<div class=mu style="font-size:14px">이 문장에서 등록된 구동사·표현을 찾지 못했어요.</div>')};
+function card(i,open){const e=EX[i],D=DEEP[e[0]]||{},ex=D.e||[[e[3],'']];return `<details ${open?'open':''} style="margin:8px 0;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--card)"><summary style="cursor:pointer"><b>${e[0]}</b> <span class=mu>· ${e[2]}</span></summary><div style="font-size:32px;text-align:center;margin:10px 0">${D.i||'📌'}</div>${D.t?`<p>💡 ${D.t}</p>`:''}<div class=lab>예문</div>${ex.map(x=>`<div style="margin:6px 0"><button data-say="${esc(x[0])}">🔊</button> ${esc(x[0])}${x[1]?`<div class=mu>${x[1]}</div>`:''}</div>`).join('')}${D.s?`<div class=lab>비슷한 표현</div><div>${D.s}</div>`:''}<div class=lab>내 메모</div><textarea data-m=${i} rows=2 placeholder="나만의 메모를 적어 두세요" style="font-size:15px">${esc(N.memo[i]||'')}</textarea><div style="margin-top:6px"><a class=btn target=_blank rel=noopener href="https://en.dict.naver.com/#/search?query=${encodeURIComponent(e[0].split(' / ')[0].split(' (')[0])}">사전에서 보기</a> <button onclick="delEx(${i},this)">🗑 삭제</button></div></details>`}
+function clearSrc(b){if(!S.cs){S.cs=1;b.textContent='한 번 더 누르면 지문이 비워져요';return}S.cs=0;S.src='';saveS();home()}
+function delEx(i,b){if(S.cd!==i){S.cd=i;b.textContent='한 번 더 누르면 삭제';return}S.cd=-1;if(!N.del.includes(i))N.del.push(i);saveN();const d=b.closest('details');if(d)d.remove()}
+function resetNotes(b){if(!S.cn){S.cn=1;b.textContent='한 번 더 누르면 노트·메모·가져온 표현이 지워져요';return}S.cn=0;
+CK.ex.forEach(x=>{const k=String(x.p).toLowerCase();for(let i=EX.length-1;i>=0;i--)if(EX[i][0].toLowerCase()===k)EX.splice(i,1);delete DEEP[x.p]});
+CK.ex=[];saveCK();N={seen:[],memo:{},del:[]};saveN();notes()}
+function notes(f){stopAll();let mode='all';
+app.innerHTML=`<div class="row sp"><button onclick="nb()">← 돌아가기</button><b>📒 표현 노트</b></div><p class=mu>학습 중 만난 표현은 자동으로 담겨요. 표현마다 메모도 남길 수 있어요.</p><div class=row><input id=nq placeholder="표현 검색 (영어/한글)" style="flex:1;min-width:140px;font:inherit;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)"><button id=fa class=on>전체</button><button id=fs>내가 만난 표현 (${N.seen.length})</button><button onclick="resetNotes(this)">🗑 노트 초기화</button></div><div id=nl></div>`;
+const draw=()=>{const q=$('#nq').value.toLowerCase(),ids=EX.map((_,i)=>i).filter(i=>!N.del.includes(i)&&(mode==='all'||N.seen.includes(i))&&(!q||(EX[i][0]+' '+EX[i][2]).toLowerCase().includes(q)));$('#nl').innerHTML=ids.length?ids.map(i=>card(i,i===f)).join(''):'<p class=mu>표시할 표현이 없어요.</p>'};
+$('#nq').oninput=draw;$('#fa').onclick=()=>{mode='all';$('#fa').classList.add('on');$('#fs').classList.remove('on');draw()};$('#fs').onclick=()=>{mode='seen';$('#fs').classList.add('on');$('#fa').classList.remove('on');draw()};draw();window.scrollTo(0,0);const d=$('#nl details[open]');if(d)d.scrollIntoView({block:'start'})}
+function nt(i){S.prev=$('#in')?'study':'result';notes(i)}
+function nb(){S.prev==='study'?study():S.prev==='result'?result():home()}
+app.addEventListener('input',e=>{const m=e.target.dataset&&e.target.dataset.m;if(m!==undefined){N.memo[m]=e.target.value;saveN()}});
+const KO=[
+'진료 예약 시간이 정해져 있는데도 병원 대기실에서 몇 시간씩 앉아 기다린 적이 있나요? 호텔이 만실이라며 당신의 예약을 거절한 적은요?',
+'혹은 돈을 내고 산 비행기 표인데 탑승을 거부당한 적은요?',
+'이 모두가 오버부킹, 즉 기업이나 기관이 수용 가능한 정원보다 더 많이 판매하거나 예약을 받는 관행에서 나타나는 증상입니다.',
+'고객에게는 짜증스러운 일이지만, 오버부킹은 이익을 늘리고 동시에 자원을 최적화할 수 있기 때문에 일어납니다.',
+'업체들은 모든 사람이 약속, 예약, 항공편에 나타나지는 않는다는 것을 알기 때문에, 실제로 제공할 수 있는 양보다 더 많이 풀어 놓습니다.',
+'항공사는 대표적인 예인데, 이런 일이 워낙 자주 일어나는 것도 한 이유입니다. 해마다 약 5만 명이 항공편에서 탑승을 거부당합니다.',
+'이 수치는 항공사 입장에서는 별로 놀랍지 않습니다. 항공사는 통계를 사용해 티켓을 정확히 몇 장 팔지 결정하기 때문입니다.',
+'이것은 섬세한 작업입니다. 너무 적게 팔면 좌석이 낙비되고, 너무 많이 팔면 벌금, 돈, 무료 항공권, 호텔 숙박, 그리고 화난 고객이라는 대가를 치릅니다.',
+'그럼 항공사의 계산이 어떻게 이루어지는지 간단히 정리해 보겠습니다.',
+'항공사는 특정 항공편에 누가 나타나고 누가 나타나지 않는지에 대한 수년간의 정보를 모아 왔습니다.',
+'예를 들어 어떤 노선에서는 고객 한 명 한 명이 제시간에 나타날 확률이 90퍼센트라는 것을 압니다.',
+'단순하게 하기 위해, 모든 고객이 가족이나 단체가 아니라 개별적으로 여행한다고 가정하겠습니다. 그러면 비행기에 180석이 있고 티켓을 180장 팔았을 때, 가장 가능성이 높은 결과는 162명이 탑승하는 것입니다.',
+'하지만 물론 승객이 더 많거나 더 적을 수도 있습니다.',
+'각 값의 확률은 이항분포라는 것으로 주어지며, 이는 가장 가능성이 높은 결과에서 정점을 이룹니다.',
+'이제 수익을 살펴보겠습니다.',
+'항공사는 티켓을 산 고객 한 명마다 돈을 벌고, 탑승을 거부당하는 사람 한 명마다 돈을 잃습니다.',
+'티켓 한 장이 250달러이고 나중 항공편으로 교환할 수 없으며, 승객 한 명의 탑승을 거부하는 비용이 800달러라고 해 봅시다.',
+'이 숫자들은 예를 들기 위한 것일 뿐입니다.',
+'실제 금액은 상당히 다릅니다.',
+'그러면 여기서 추가 티켓을 하나도 팔지 않으면 4만 5천 달러를 법니다.',
+'추가로 15장을 팔았고 최소 15명이 나타나지 않으면 4만 8천 7백 50달러를 법니다.',
+'이것이 최선의 경우입니다.',
+'최악의 경우에는 모두가 나타나고 운 나빠 승객 15명이 탑승을 거부당해, 수익은 3만 6천 7백 50달러가 됩니다. 애초에 180장만 팔았을 때보다도 적습니다.',
+'하지만 중요한 것은 시나리오가 재정적으로 얼마나 좋거나 나쁜지만이 아니라, 그것이 일어날 가능성이 얼마나 되는지입니다.',
+'그렇다면 각 시나리오는 얼마나 가능성이 있을까요?',
+'이항분포를 사용해 알아낼 수 있습니다. 이 예에서 정확히 195명이 탑승할 확률은 거의 0퍼센트입니다.',
+'정확히 184명이 탑승할 확률은 1.11퍼센트이고, 이런 식으로 계속됩니다.',
+'이 확률들에 각 경우의 수익을 곱해 모두 더한 뒤, 그 합을 티켓 195장을 팔았을 때의 수입에서 빼면, 티켓 195장을 팔았을 때의 기대 수익이 나옵니다.',
+'추가 티켓 수를 바꿔 가며 이 계산을 반복하면, 항공사는 이 예에서 수익이 가장 높을 것으로 보이는 수를 찾을 수 있습니다.',
+'그 수는 티켓 198장이며, 이때 항공사는 아마 4만 8천 7백 74달러를 벌게 되고, 오버부킹을 하지 않을 때보다 거의 4천 달러 더 많습니다.',
+'그리고 이것은 항공편 하나에 대한 이야기일 뿐입니다.',
+'이것을 항공사당 연간 100만 편의 항공편에 곱해 보세요.',
+'오버부킹은 금세 큰 금액으로 쌓입니다.',
+'물론 실제 계산은 훨씬 복잡합니다. 항공사는 더 정확한 모델을 만들기 위해 많은 요소를 적용하지만, 그래야만 할까요?',
+'일부는 오버부킹이 비윤리적이라고 주장합니다.',
+'같은 자원에 대해 두 사람에게 요금을 청구하는 것이니까요.',
+'물론 누군가가 나타나지 않을 것이 100퍼센트 확실하다면 그 사람의 좌석을 파는 것은 괜찮습니다.',
+'하지만 95퍼센트만 확신한다면요? 75퍼센트라면요?',
+'비윤리적인 것과 현실적인 것을 가르는 어떤 숫자가 있을까요?'];
+const ko=s=>{if(CK.ko[s])return esc(CK.ko[s]);const D=split(DEFAULT);if(D.length!==KO.length)return'';const i=D.indexOf(s);return i<0?'':KO[i]};
+const kt=s=>{const k=ko(s);return k?`<div class=lab>한글 해석</div><div style="color:var(--ex)">${k}</div>`:''};
+let CK={ko:{},ex:[]};try{CK=Object.assign(CK,JSON.parse(localStorage.getItem('dcustom')||'{}'))}catch(e){}
+const saveCK=()=>{try{localStorage.setItem('dcustom',JSON.stringify(CK))}catch(e){}};
+function applyCK(){CK.ex.forEach(x=>{if(!x||!x.p||EX.some(e=>e[0].toLowerCase()===x.p.toLowerCase()))return;const w=x.p.toLowerCase().replace(/[^a-z0-9' -]/g,'').split(/[ -]+/).filter(Boolean);if(!w.length)return;const src=w.map((t,i)=>i===0&&t.length>2?t.replace(/e$/,'')+'[a-z]{0,4}':t).join('[ -]'),ex=Array.isArray(x.e)?x.e.filter(a=>Array.isArray(a)&&a[0]):[];EX.push([x.p,src,x.m||'',ex[0]?ex[0][0]:'']);DEEP[x.p]={i:x.i,t:x.t,e:ex.length?ex:null,s:x.s}})}
+function cp0(){const L=split(S.src),p='아래 영어 지문의 문장 목록입니다. 각 문장의 자연스러운 한국어 번역과, 문장에 나오는 구동사·관용 표현 해설을 JSON으로만 출력해 주세요 (설명이나 코드블록 표시 없이 JSON만).\n형식: {"ko":{"<영어 문장 그대로>":"<한국어 번역>"},"ex":[{"p":"표현","m":"뜻","i":"이미지를 보여주는 이모지","t":"이미지·어원으로 쉽게 설명","e":[["영어 예문","한글 해석"],["영어 예문","한글 해석"]],"s":"비슷한 표현"}]}\n\n문장:\n'+L.map((s,i)=>(i+1)+'. '+s).join('\n');navigator.clipboard.writeText(p).then(()=>{$('#cm').textContent='복사됨! Claude 채팅에 붙여넣으세요.'},()=>{$('#cj').value=p;$('#cm').textContent='복사 권한이 없어 아래 칸에 넣었어요. 직접 복사해 주세요.'})}
+function pj(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('{ } 를 찾을 수 없어요');t=t.slice(a,b+1);const f=s=>JSON.parse(s.replace(/,\s*([}\]])/g,'$1'));try{return f(t)}catch(e){return f(t.replace(/[\u201c\u201d]/g,'"'))}}
+function imp(){let j;try{j=pj($('#cj').value)}catch(e){$('#cm').textContent='JSON을 읽을 수 없어요: '+e.message+' / Claude 답변에서 { 로 시작해 } 로 끝나는 부분 전체를 붙여넣어 주세요.';return}
+Object.assign(CK.ko,j.ko||{});CK.q=CK.q||[];(j.q||[]).forEach(x=>{if(x&&x.q&&Array.isArray(x.o)&&x.o.length>1&&Number.isInteger(x.a)&&x.a>=0&&x.a<x.o.length&&!CK.q.some(y=>y.q===x.q))CK.q.push(x)});(j.ex||[]).forEach(x=>{if(x&&x.p&&!CK.ex.some(y=>y.p.toLowerCase()===x.p.toLowerCase()))CK.ex.push(x)});saveCK();applyCK();$('#cm').textContent='적용됨: 번역 '+Object.keys(CK.ko).length+'문장 · 표현 '+CK.ex.length+'개 · 문제 '+(CK.q||[]).length+'개'}
+const IRR={took:'take',got:'get',gave:'give',made:'make',came:'come',went:'go',ran:'run',brought:'bring',held:'hold',kept:'keep',found:'find',sat:'sit',stood:'stand',woke:'wake',threw:'throw',wore:'wear',fell:'fall',sold:'sell',bought:'buy',paid:'pay'};
+const PV=new Set('look turn take get give make put come go set pick run bring call carry break check find figure work point hold keep cut fill sign show sit stand wake pass hand move grow end fall let pull push throw wear try sort wrap shut clean calm cheer sell buy pay'.split(' '));
+const PT=new Set('up down out off over away back through around along apart across'.split(' '));
+function gen(s){const w=s.toLowerCase().replace(/’/g,"'").replace(/[^a-z' ]/g,' ').split(/\s+/),seen=new Set(),o=[];
+for(let i=0;i<w.length-1;i++){const a=w[i],p=w[i+1];if(!PT.has(p))continue;const c=[IRR[a],a,a.replace(/s$/,''),a.replace(/(ing|ed)$/,''),a.replace(/(ing|ed)$/,'')+'e',a.replace(/(ing|ed)$/,'').replace(/(.)\1$/,'$1')],b=c.find(x=>x&&PV.has(x));if(!b)continue;const ph=a+' '+p;if(seen.has(ph)||EX.some(e=>new RegExp('^('+e[1]+')$').test(ph)))continue;seen.add(ph);o.push([ph,b+' '+p])}
+return o.length?`<div class=lab style="margin-top:8px">그 밖의 구동사 후보 (눌러서 사전 검색)</div><div class=row style="margin-top:6px">${o.map(x=>`<a class=btn target=_blank rel=noopener style="padding:5px 10px" href="https://en.dict.naver.com/#/search?query=${encodeURIComponent(x[1])}">🔎 ${x[0]}</a>`).join('')}</div>`:''}
+const expr=s=>expr1(s)+gen(s);
+applyCK();
+function cp(){const L=split(S.src),p=['아래 영어 지문(문장 목록)을 분석해서 JSON만 출력해 주세요. 인사말·설명·코드블록 표시 없이 { 로 시작해 } 로 끝나는 JSON 한 덩어리만 보내 주세요. 문자열 안의 큰따옴표는 이스케이프해 주세요.','','1) ko: 모든 문장의 자연스러운 한국어 번역 (키는 영어 문장을 한 글자도 바꾸지 말고 그대로).','2) ex: 문장에 나오는 구동사·관용 표현·자주 쓰는 연어를 빠짐없이 (be동사처럼 형태가 바뀔 때는 바뀔지 않는 부분만 적기. 예: expected to). p=표현, m=뜻, i=이모지 3~5개로 그린 이미지, t=이미지·어원으로 쉬운 설명, e=예문 2개[영어, 한글], s=비슷한 표현.','3) q: 이 지문을 바탕으로 한 TOEIC 스타일 4지선다 6문항 (어휘·구동사 빈칸 2, 문법 빈칸 1, 독해 3: 주제·세부사항·추론 또는 NOT). 문제(q)와 보기(o)는 영어, 빈칸은 ______ 로 표시. a=정답 번호(0~3), x=한국어 해설, t=유형.','','형식: {"ko":{"<영어 문장 그대로>":"<한국어 번역>"},"ex":[{"p":"","m":"","i":"","t":"","e":[["",""],["",""]],"s":""}],"q":[{"t":"어휘","q":"","o":["","","",""],"a":0,"x":""}]}','','문장:'].concat(L.map((s,i)=>(i+1)+'. '+s)).join('\n');navigator.clipboard.writeText(p).then(()=>{$('#cm').textContent='복사됨! Claude 채팅에 붙여넣으세요.'},()=>{$('#cj').value=p;$('#cm').textContent='복사 권한이 없어 아래 칸에 넣었어요. 직접 복사해 주세요.'})}
+let QA=[];
+function quiz(){const Q=CK.q||[];QA=Q.map(()=>-1);if(!Q.length){app.innerHTML='<div class="row sp"><button onclick="home()">🏠 홈</button><b>📝 TOEIC 스타일 문제</b></div><div class=card>아직 문제가 없어요. 홈 화면의 “① Claude 요청문 복사”로 지문에 맞는 문제를 받아 붙여넣어 주세요.</div>';return}qdraw(false)}
+function qpick(i,k,b){QA[i]=k;[...b.parentNode.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function qdraw(done){const Q=CK.q,sc=done?QA.filter((a,i)=>a===Q[i].a).length:0;
+app.innerHTML=`<div class="row sp"><button onclick="home()">🏠 홈</button><b>📝 TOEIC 스타일 문제</b></div><details class=card><summary style="cursor:pointer">📄 지문 보기</summary><p style="font-size:15px">${esc(S.src)}</p></details>${done?`<div class="card stat"><div><b>${sc}/${Q.length}</b>점수</div><div><b>${Math.round(sc/Q.length*100)}%</b>정답률</div></div>`:''}${Q.map((q,i)=>`<div class=card><b>${i+1}. ${esc(q.q)}</b>${q.t?` <span class=pill>${esc(q.t)}</span>`:''}<div style="margin-top:8px">${q.o.map((o,k)=>{const sel=QA[i]===k,ok=done&&k===q.a,bad=done&&sel&&k!==q.a;return `<button class="${sel?'on':''}" style="display:block;width:100%;text-align:left;margin:6px 0;${ok?'border-color:var(--ok);color:var(--ok);font-weight:600;':''}${bad?'border-color:var(--bad);color:var(--bad);':''}${done?'pointer-events:none;':''}" onclick="qpick(${i},${k},this)">(${'ABCD'[k]}) ${esc(o)}</button>`}).join('')}</div>${done?`<div class=mu style="margin-top:6px">정답 (${'ABCD'[q.a]}) · ${esc(q.x||'')}</div>`:''}</div>`).join('')}<div class=row>${done?`<button class="pri play" onclick="quiz()">다시 풀기</button>`:`<button class="pri play" onclick="qdraw(true);window.scrollTo(0,0)">제출하고 채점</button>`}</div>`}
+let VOICES=[];
+function vscore(v){const n=v.name;let s=0;if(/Natural/i.test(n))s+=100;if(/Online/i.test(n))s+=50;if(/Premium/i.test(n))s+=60;if(/Enhanced/i.test(n))s+=40;if(/Ava|Zoe|Evan|Nicky|Allison|Susan|Tom/i.test(n))s+=20;if(/Aria|Jenny|Guy|Sonia|Libby|Ava|Allison|Samantha|Siri|Google US/i.test(n))s+=30;if(/en[-_]US/i.test(v.lang))s+=10;if(/David|Zira|Mark|compact/i.test(n))s-=20;return s}
+const BAD=/Bad News|Good News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Fred|Ralph|Junior|Kathy|Albert|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox|Hysterical|Deranged|Princess|Agnes|Bruce|Vicki|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i;
+function loadV(){if(!TTS)return;const seen={};VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)&&!BAD.test(v.name)&&!seen[v.name+v.lang]&&(seen[v.name+v.lang]=1)).sort((a,b)=>vscore(b)-vscore(a))}
+function pick(){loadV();let n=null;try{n=localStorage.getItem('dvoice')}catch(e){}return VOICES.find(v=>v.name===n)||VOICES[0]}
+function vsel(){const s=$('#vs');if(!s)return;loadV();const cur=pick(),on=engine()==='online';s.innerHTML='<option value="online" '+(on?'selected':'')+'>🌐 온라인 AI 음성 (폰 권장)</option>'+VOICES.map(v=>`<option value="${esc(v.name)}" ${!on&&cur&&cur.name===v.name?'selected':''}>${esc(v.name)} (${v.lang})</option>`).join('');s.onchange=()=>{try{localStorage.setItem('dvoice',s.value)}catch(e){}vtest()}}
+function vtest(){speak('Hello! This is how I sound. Please listen carefully and write down what you hear.',1)}
+const item=r=>`<div style="margin-top:12px;border-top:1px solid var(--bd);padding-top:10px"><div class="row sp"><b class="${r.ok?'ok':'no'}">${r.ok?'정답 🎉':'오답'} · ${r.acc}%</b><button data-say="${esc(r.s)}">🔊 다시 듣기</button></div><div class=lab>정답 문장</div><div>${esc(r.s)}</div>${kt(r.s)}<div class=lab>정답 단어 비교</div><div>${r.o.filter(x=>x.r).map(x=>`<span class="w ${cls(x.t)}">${esc(x.r)}</span>`).join('')}</div><div class=lab>나의 답변</div><div>${r.o.filter(x=>x.u).map(x=>`<span class="w ${cls(x.t)}">${esc(x.u)}</span>`).join('')}</div>${r.ok?'':`<ul class=err>${r.o.filter(x=>x.t!=='ok').map(x=>`<li><span class=pill>${TL[x.t]}</span>${x.r?`정답 <b>${esc(x.r)}</b>`:''}${x.r&&x.u?' → ':''}${x.u?`입력 <b>${esc(x.u)}</b>`:''}<br><span class=mu>${why(x)}</span>${x.r?`<br><button data-say="${esc(x.r)}">🔊 발음</button><a class=btn target=_blank rel=noopener href="https://en.dict.naver.com/#/search?query=${encodeURIComponent(x.r)}">뜻 보기</a>`:''}</li>`).join('')}</ul>`}${expr(r.s)}</div>`;
+function goHome(){const b=$('#hm');if(S.ans.some(a=>a&&a.trim())&&!S.hw){S.hw=1;b.textContent='입력한 답변이 사라져요. 한 번 더 누르면 홈으로';return}S.hw=0;home()}
+function submit(){const e=S.ans.filter(a=>!a||!a.trim()).length;if(e&&!S.warn){S.warn=true;upd();return}stopAll();grade();saveS();result()}
+
+const norm=s=>s.toLowerCase().replace(/’/g,"'").replace(/(\d),(\d)/g,'$1$2').replace(/[^a-z0-9'\s-]/g,' ').replace(/-/g,' ').split(/\s+/).filter(Boolean);
+function lev(a,b){const d=Array.from({length:a.length+1},(_, i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function align(a,b){const n=a.length,m=b.length,d=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=0;i<=n;i++)d[i][0]=i;for(let j=0;j<=m;j++)d[0][j]=j;
+for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+let i=n,j=m,o=[];while(i||j){const c=i&&j&&a[i-1]===b[j-1]?0:1;if(i&&j&&d[i][j]===d[i-1][j-1]+c){o.push(c?{t:'sub',r:a[i-1],u:b[j-1]}:{t:'ok',r:a[i-1]});i--;j--}else if(i&&d[i][j]===d[i-1][j]+1){o.push({t:'del',r:a[i-1]});i--}else{o.push({t:'add',u:b[j-1]});j--}}return o.reverse()}
+function fix(o){o.forEach(x=>{if(x.t==='sub'){const r=x.r,u=x.u;x.t=(r.startsWith(u)||u.startsWith(r))&&Math.abs(r.length-u.length)<=3?'gram':(lev(r,u)<=2&&Math.min(r.length,u.length)>3?'spell':'wrong')}});
+o.filter(x=>x.t==='del').forEach(d=>{const a=o.find(x=>x.t==='add'&&x.u===d.r&&!x.m);if(a){a.m=d.m=1;a.t=d.t='order'}})}
+function gr(s,u){const a=norm(s),b=norm(u||''),o=align(a,b);fix(o);const hit=o.filter(x=>x.t==='ok').length,mx=Math.max(a.length,b.length,1);return{s,u:u||'',o,hit,mx,acc:Math.round(hit/mx*100),ok:hit===mx}}
+function grade(){S.res=S.sents.map((s,k)=>gr(s,S.ans[k]));
+S.res.forEach(r=>{const x=wrong.indexOf(r.s);if(r.ok){if(x>=0)wrong.splice(x,1)}else if(x<0)wrong.push(r.s)});saveW()}
+const TL={spell:'철자',del:'누락',add:'추가',order:'순서',gram:'문법(형태)',wrong:'오인식'};
+const cls=t=>t==='ok'?'':(t==='del'||t==='wrong')?'c-bad':(t==='add'||t==='order')?'c-ex':'c-wn';
+function why(x){const r=x.r||'',t=x.t;
+if(t==='add')return'들리지 않은 부분을 추측해서 채웠거나, 없는 소리를 넣었어요.';
+if(t==='order')return'단어는 들었지만 순서를 놓쳤어요. 주어-동사-목적어 구조를 의식하며 들어 보세요.';
+if(/\d/.test(r))return'숫자는 읽는 방식이 달라요. thousand·hundred 단위로 끊어서 들어 보세요.';
+if(r.includes("'"))return'축약형(let’s, doesn’t 등)은 한 덩어리로 짧게 발음돼요.';
+if(t==='gram')return'어미(-s, -ed, -ing)의 끝소리는 약해서 놓치기 쉬워요. 문장 구조로 판단해 보세요.';
+if(t==='spell')return'소리는 맞게 들었지만 철자가 달라요. 이 단어의 철자를 따로 외워 두세요.';
+if(FW.has(r))return'관사·전치사·접속사 같은 기능어는 약하고 짧게 발음되어 앞뒤 단어에 묻혀요(약한 발음·연음).';
+return t==='del'?'앞뒤 단어와 연음되어 단어 경계가 흐려졌거나, 처음 듣는 단어일 수 있어요.':'비슷한 소리의 다른 단어로 들었어요. 연음 때문에 단어 경계를 잘못 나눴을 수 있어요.'}
+function result(){const R=S.res,n=R.length,okn=R.filter(r=>r.ok).length,H=R.reduce((a,r)=>a+r.hit,0),M=R.reduce((a,r)=>a+r.mx,0),pct=Math.round(H/M*100);
+const list=R.map((r,k)=>({...r,k})).filter(r=>!S.only||!r.ok);
+app.innerHTML=`<h1>채점 결과</h1><div class="card stat"><div><b>${pct}%</b>전체 정답률</div><div><b>${n}</b>전체 문장</div><div><b class=ok>${okn}</b>정확한 문장</div><div><b class=no>${n-okn}</b>오답 문장</div><div><b>${H}/${M}</b>단어 정확도</div></div>
+<div class=row><button class="${S.only?'on':''}" onclick="S.only=!S.only;result()">틀린 문장만 보기</button>${n-okn?`<button class=pri onclick="retest()">오답 재시험 (${wrong.length})</button>`:''}<button onclick="home()">🏠 홈으로</button><button onclick="S.prev='result';notes()">📒 표현 노트</button></div>
+<p class=mu>비교 시 대소문자·문장부호는 무시합니다. ${n-okn?'틀린 문장은 오답노트에 저장되었습니다.':'모두 정확합니다! 🎉'}</p>
+${list.map(r=>`<div class=card><div class="row sp"><b>#${r.k+1} <span class="${r.ok?'ok':'no'}">${r.ok?'정답':'오답'} · ${r.acc}%</span></b><button data-say="${esc(r.s)}">🔊 다시 듣기</button></div>
+<div class=lab>정답 문장</div><div>${esc(r.s)}</div>${kt(r.s)}
+<div class=lab>정답 단어 비교</div><div>${r.o.filter(x=>x.r).map(x=>`<span class="w ${cls(x.t)}">${esc(x.r)}</span>`).join('')}</div>
+<div class=lab>나의 답변</div><div>${r.u.trim()?r.o.filter(x=>x.u).map(x=>`<span class="w ${cls(x.t)}">${esc(x.u)}</span>`).join(''):'<span class=mu>(입력 없음)</span>'}</div>
+${r.ok?'':`<ul class=err>${r.o.filter(x=>x.t!=='ok').map(x=>`<li><span class=pill>${TL[x.t]}</span>${x.r?`정답 <b>${esc(x.r)}</b>`:''}${x.r&&x.u?' → ':''}${x.u?`입력 <b>${esc(x.u)}</b>`:''}<br><span class=mu>${why(x)}</span>${x.r?`<br><button data-say="${esc(x.r)}">🔊 발음</button><a class=btn target=_blank rel=noopener href="https://en.dict.naver.com/#/search?query=${encodeURIComponent(x.r)}">뜻 보기</a>`:''}</li>`).join('')}</ul>`}${expr(r.s)}</div>`).join('')}`;window.scrollTo(0,0)}
+home();
+
+</script>
+<script>(function(){var T=document.getElementById('trk'),D=document.getElementById('dic'),bt=document.getElementById('tt'),bd=document.getElementById('td');
+function show(k,keep){var d=k==='d';T.hidden=d;D.hidden=!d;bt.classList.toggle('on',!d);bd.classList.toggle('on',d);
+if(!d){try{stopAll()}catch(e){}}if(!keep)window.scrollTo(0,0);try{localStorage.setItem('hubtab',k)}catch(e){}}
+bt.onclick=function(){show('t')};bd.onclick=function(){show('d')};
+var s=null;try{s=localStorage.getItem('hubtab')}catch(e){}if(s==='d')show('d',1);})();</script>
+</body>
+</html>
